@@ -1,0 +1,263 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowDown, ChevronRight, Compass } from 'lucide-react';
+import { useDynasty } from '../../context/DynastyContext';
+
+export const CinematicHero: React.FC = () => {
+  const { settings } = useDynasty();
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const { scrollY } = useScroll();
+  const yBg = useTransform(scrollY, [0, 800], [0, 200]);
+  const opacityHero = useTransform(scrollY, [0, 600], [1, 0.2]);
+
+  // Canvas convergence animation: 3 light beams converging into central structure
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animationFrameId: number;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const handleResize = () => {
+      if (!canvas) return;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', handleResize);
+
+    // Three origins for light beams
+    let step = 0;
+    const render = () => {
+      step += 0.015;
+      ctx.clearRect(0, 0, width, height);
+
+      const centerX = width / 2;
+      const centerY = height * 0.42;
+
+      // Draw subtle architectural grid lines
+      ctx.strokeStyle = 'rgba(197, 168, 128, 0.04)';
+      ctx.lineWidth = 1;
+      const gridSize = 60;
+      for (let x = 0; x < width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Three beams: Left, Center-Top, Right
+      const origins = [
+        { x: width * 0.18, y: height * 0.15, label: 'RAHMATULLAH' },
+        { x: width * 0.5, y: height * 0.05, label: 'FAHEEM' },
+        { x: width * 0.82, y: height * 0.15, label: 'REFNISE' },
+      ];
+
+      origins.forEach((origin, idx) => {
+        const pulse = Math.sin(step + idx * 2) * 0.15 + 0.85;
+
+        // Gradient beam converging to center
+        const grad = ctx.createLinearGradient(origin.x, origin.y, centerX, centerY);
+        grad.addColorStop(0, `rgba(197, 168, 128, ${0.4 * pulse})`);
+        grad.addColorStop(0.7, `rgba(226, 209, 184, ${0.6 * pulse})`);
+        grad.addColorStop(1, 'rgba(197, 168, 128, 0.9)');
+
+        ctx.beginPath();
+        ctx.moveTo(origin.x, origin.y);
+        ctx.lineTo(centerX, centerY);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Origin node
+        ctx.beginPath();
+        ctx.arc(origin.x, origin.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#C5A880';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(origin.x, origin.y, 10 * pulse, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(197, 168, 128, 0.3)';
+        ctx.stroke();
+      });
+
+      // Central convergence core glow
+      const centralGlow = ctx.createRadialGradient(
+        centerX,
+        centerY,
+        2,
+        centerX,
+        centerY,
+        90
+      );
+      centralGlow.addColorStop(0, 'rgba(226, 209, 184, 0.45)');
+      centralGlow.addColorStop(0.5, 'rgba(197, 168, 128, 0.12)');
+      centralGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 90, 0, Math.PI * 2);
+      ctx.fillStyle = centralGlow;
+      ctx.fill();
+
+      animationFrameId = requestAnimationFrame(render);
+    };
+
+    render();
+    setIsLoaded(true);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
+
+  const scrollToNext = () => {
+    const nextSection = document.getElementById('founders-section');
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-dynasty-950 pt-20"
+    >
+      {/* Background Architectural Render with Parallax and Vignette */}
+      <motion.div
+        style={{ y: yBg }}
+        className="absolute inset-0 pointer-events-none z-0"
+      >
+        <div className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity filter contrast-125"
+             style={{ backgroundImage: "url('/assets/images/triaqoon-citadel-aerial.jpg')" }}
+        />
+        {/* Layered dark gradients for deep black luxury mood */}
+        <div className="absolute inset-0 bg-gradient-to-t from-dynasty-950 via-dynasty-950/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-dynasty-950 via-dynasty-950/60 to-dynasty-950" />
+        <div className="absolute inset-0 bg-radial-glow opacity-80" />
+      </motion.div>
+
+      {/* Interactive Canvas Convergence of 3 Light Beams */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 z-1 pointer-events-none opacity-60"
+      />
+
+      {/* Hero Content Container */}
+      <motion.div
+        style={{ opacity: opacityHero }}
+        className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center pt-8 pb-16"
+      >
+        {/* Top Monogram Crest Pill */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.1 }}
+          className="inline-flex items-center space-x-3 px-4 py-1.5 rounded-full bg-dynasty-900/90 border border-dynasty-gold/30 mb-8 backdrop-blur-md shadow-[0_0_25px_rgba(197,168,128,0.12)]"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-dynasty-gold animate-ping" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.35em] text-dynasty-gold-light font-medium">
+            {settings.brandName} • {settings.primaryStatement}
+          </span>
+        </motion.div>
+
+        {/* Cinematic Staggered Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.12] uppercase mb-8"
+        >
+          <span className="text-[#F5F5F7] block">We Don't Just Build Businesses.</span>
+          <span className="text-gold-gradient block mt-1">We Build A Dynasty.</span>
+        </motion.h1>
+
+        {/* Supporting Statement */}
+        <motion.p
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="text-base sm:text-lg md:text-xl text-zinc-300 font-light max-w-3xl leading-relaxed mb-12 tracking-wide"
+        >
+          {settings.heroSupportingText}
+        </motion.p>
+
+        {/* Call To Action Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.7 }}
+          className="flex flex-col sm:flex-row items-center gap-5 w-full sm:w-auto"
+        >
+          <Link
+            to="/ventures"
+            className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-sm bg-gradient-to-r from-dynasty-gold-light via-dynasty-gold to-dynasty-gold-dark text-dynasty-950 font-semibold text-xs uppercase tracking-[0.22em] shadow-[0_0_30px_rgba(197,168,128,0.25)] hover:shadow-[0_0_40px_rgba(197,168,128,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+          >
+            <span>EXPLORE OUR DYNASTY</span>
+            <ChevronRight className="w-4 h-4" />
+          </Link>
+
+          <Link
+            to="/vision"
+            className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-sm bg-dynasty-900/80 border border-zinc-700/80 text-zinc-200 hover:text-white hover:border-dynasty-gold/60 font-semibold text-xs uppercase tracking-[0.22em] backdrop-blur-md transition-all duration-300"
+          >
+            <Compass className="w-4 h-4 text-dynasty-gold" />
+            <span>OUR VISION</span>
+          </Link>
+        </motion.div>
+
+        {/* Three Founders Monogram Strip */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, delay: 0.9 }}
+          className="mt-16 pt-8 border-t border-zinc-800/60 w-full max-w-2xl grid grid-cols-3 gap-4 text-center"
+        >
+          <div className="flex flex-col items-center">
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-500">Founder I</span>
+            <span className="text-xs uppercase font-display tracking-[0.2em] text-zinc-300 font-semibold mt-1">RAHMATULLAH</span>
+          </div>
+          <div className="flex flex-col items-center border-x border-zinc-800/60">
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-500">Founder II</span>
+            <span className="text-xs uppercase font-display tracking-[0.2em] text-zinc-300 font-semibold mt-1">FAHEEM</span>
+          </div>
+          <div className="flex flex-col items-center">
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-500">Founder III</span>
+            <span className="text-xs uppercase font-display tracking-[0.2em] text-zinc-300 font-semibold mt-1">REFNISE</span>
+          </div>
+        </motion.div>
+      </motion.div>
+
+      {/* Cinematic Scroll Indicator */}
+      <motion.button
+        onClick={scrollToNext}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center space-y-2 text-zinc-400 hover:text-dynasty-gold transition-colors group cursor-pointer"
+        aria-label="Scroll to content"
+      >
+        <span className="text-[9px] uppercase tracking-[0.3em] font-mono font-medium">Scroll</span>
+        <div className="w-5 h-9 rounded-full border border-zinc-700/90 flex items-start justify-center p-1 group-hover:border-dynasty-gold/60 transition-colors">
+          <motion.div
+            animate={{ y: [0, 12, 0] }}
+            transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+            className="w-1.5 h-1.5 rounded-full bg-dynasty-gold"
+          />
+        </div>
+      </motion.button>
+    </div>
+  );
+};
