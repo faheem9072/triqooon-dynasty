@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ChevronRight, Compass } from 'lucide-react';
+import { ChevronRight, Compass, Building2 } from 'lucide-react';
 import { useDynasty } from '../../context/DynastyContext';
 
 export const CinematicHero: React.FC = () => {
@@ -11,7 +11,7 @@ export const CinematicHero: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const { scrollY } = useScroll();
-  const yBg = useTransform(scrollY, [0, 800], [0, 200]);
+  const yBg = useTransform(scrollY, [0, 800], [0, 180]);
   const opacityHero = useTransform(scrollY, [0, 600], [1, 0.2]);
 
   // Canvas convergence animation: 3 light beams converging into central structure
@@ -32,7 +32,6 @@ export const CinematicHero: React.FC = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    // Three origins for light beams
     let step = 0;
     const render = () => {
       step += 0.015;
@@ -42,7 +41,7 @@ export const CinematicHero: React.FC = () => {
       const centerY = height * 0.42;
 
       // Draw subtle architectural grid lines
-      ctx.strokeStyle = 'rgba(197, 168, 128, 0.04)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
       ctx.lineWidth = 1;
       const gridSize = 60;
       for (let x = 0; x < width; x += gridSize) {
@@ -58,17 +57,16 @@ export const CinematicHero: React.FC = () => {
         ctx.stroke();
       }
 
-      // Three beams: Left, Center-Top, Right
+      // Three beams: Rahmatullah, Faheem, Refnise
       const origins = [
-        { x: width * 0.18, y: height * 0.15, label: 'RAHMATULLAH' },
-        { x: width * 0.5, y: height * 0.05, label: 'FAHEEM' },
-        { x: width * 0.82, y: height * 0.15, label: 'REFNISE' },
+        { x: width * 0.18, y: height * 0.15 },
+        { x: width * 0.5, y: height * 0.05 },
+        { x: width * 0.82, y: height * 0.15 },
       ];
 
       origins.forEach((origin, idx) => {
         const pulse = Math.sin(step + idx * 2) * 0.15 + 0.85;
 
-        // Gradient beam converging to center
         const grad = ctx.createLinearGradient(origin.x, origin.y, centerX, centerY);
         grad.addColorStop(0, `rgba(197, 168, 128, ${0.4 * pulse})`);
         grad.addColorStop(0.7, `rgba(226, 209, 184, ${0.6 * pulse})`);
@@ -81,7 +79,6 @@ export const CinematicHero: React.FC = () => {
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Origin node
         ctx.beginPath();
         ctx.arc(origin.x, origin.y, 4, 0, Math.PI * 2);
         ctx.fillStyle = '#C5A880';
@@ -93,7 +90,6 @@ export const CinematicHero: React.FC = () => {
         ctx.stroke();
       });
 
-      // Central convergence core glow
       const centralGlow = ctx.createRadialGradient(
         centerX,
         centerY,
@@ -135,18 +131,23 @@ export const CinematicHero: React.FC = () => {
       ref={containerRef}
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-dynasty-950 pt-20"
     >
-      {/* Background Architectural Render with Parallax and Vignette */}
+      {/* Background Architectural Render: Proudly shown as TRIAQOOON DYNASTY GLOBAL HEADQUARTERS */}
       <motion.div
         style={{ y: yBg }}
         className="absolute inset-0 pointer-events-none z-0"
       >
-        <div className="absolute inset-0 bg-cover bg-center opacity-30 mix-blend-luminosity filter contrast-125"
-             style={{ backgroundImage: "url('/assets/images/triaqoon-citadel-aerial.jpg')" }}
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-35 mix-blend-luminosity filter contrast-125"
+          style={{ backgroundImage: "url('/assets/images/triaqoon-citadel-aerial.jpg')" }}
         />
-        {/* Layered dark gradients for deep black luxury mood */}
+        {/* Layered gradients */}
         <div className="absolute inset-0 bg-gradient-to-t from-dynasty-950 via-dynasty-950/80 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-dynasty-950 via-dynasty-950/60 to-dynasty-950" />
-        <div className="absolute inset-0 bg-radial-glow opacity-80" />
+        
+        {/* Luminous Glassmorphic Color Orbs */}
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] ambient-glow-purple blur-[90px] pointer-events-none opacity-60" />
+        <div className="absolute top-1/3 right-1/4 w-[450px] h-[450px] ambient-glow-blue blur-[90px] pointer-events-none opacity-50" />
+        <div className="absolute bottom-1/4 left-1/3 w-[600px] h-[600px] ambient-glow-gold blur-[100px] pointer-events-none opacity-40" />
       </motion.div>
 
       {/* Interactive Canvas Convergence of 3 Light Beams */}
@@ -160,20 +161,21 @@ export const CinematicHero: React.FC = () => {
         style={{ opacity: opacityHero }}
         className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center pt-8 pb-16"
       >
-        {/* Top Monogram Crest Pill */}
+        {/* Top Headquarters Pill with Glassmorphism */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1 }}
-          className="inline-flex items-center space-x-3 px-4 py-1.5 rounded-full bg-dynasty-900/90 border border-dynasty-gold/30 mb-8 backdrop-blur-md shadow-[0_0_25px_rgba(197,168,128,0.12)]"
+          className="inline-flex items-center space-x-3 px-4 py-2 rounded-full glass-card mb-8 shadow-2xl"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-dynasty-gold animate-ping" />
+          <Building2 className="w-3.5 h-3.5 text-dynasty-gold" />
           <span className="font-mono text-[11px] uppercase tracking-[0.35em] text-dynasty-gold-light font-medium">
-            {settings.brandName} • {settings.primaryStatement}
+            TRIAQOOON DYNASTY • GLOBAL HEADQUARTERS
           </span>
+          <span className="w-1.5 h-1.5 rounded-full bg-dynasty-gold animate-ping" />
         </motion.div>
 
-        {/* Cinematic Staggered Headline */}
+        {/* Staggered Cinematic Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -194,7 +196,7 @@ export const CinematicHero: React.FC = () => {
           {settings.heroSupportingText}
         </motion.p>
 
-        {/* Call To Action Buttons */}
+        {/* Glassmorphic Call To Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -203,7 +205,7 @@ export const CinematicHero: React.FC = () => {
         >
           <Link
             to="/ventures"
-            className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-sm bg-gradient-to-r from-dynasty-gold-light via-dynasty-gold to-dynasty-gold-dark text-dynasty-950 font-semibold text-xs uppercase tracking-[0.22em] shadow-[0_0_30px_rgba(197,168,128,0.25)] hover:shadow-[0_0_40px_rgba(197,168,128,0.4)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+            className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-sm bg-gradient-to-r from-dynasty-gold-light via-dynasty-gold to-dynasty-gold-dark text-dynasty-950 font-semibold text-xs uppercase tracking-[0.22em] shadow-[0_0_35px_rgba(197,168,128,0.3)] hover:shadow-[0_0_45px_rgba(197,168,128,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
           >
             <span>EXPLORE OUR DYNASTY</span>
             <ChevronRight className="w-4 h-4" />
@@ -211,31 +213,31 @@ export const CinematicHero: React.FC = () => {
 
           <Link
             to="/vision"
-            className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-sm bg-dynasty-900/80 border border-zinc-700/80 text-zinc-200 hover:text-white hover:border-dynasty-gold/60 font-semibold text-xs uppercase tracking-[0.22em] backdrop-blur-md transition-all duration-300"
+            className="w-full sm:w-auto inline-flex items-center justify-center space-x-3 px-8 py-4 rounded-sm glass-card text-zinc-200 hover:text-white hover:border-dynasty-gold/60 font-semibold text-xs uppercase tracking-[0.22em] transition-all duration-300"
           >
             <Compass className="w-4 h-4 text-dynasty-gold" />
             <span>OUR VISION</span>
           </Link>
         </motion.div>
 
-        {/* Three Founders Monogram Strip */}
+        {/* Three Founders Glass Strip */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, delay: 0.9 }}
-          className="mt-16 pt-8 border-t border-zinc-800/60 w-full max-w-2xl grid grid-cols-3 gap-4 text-center"
+          className="mt-16 pt-8 w-full max-w-2xl grid grid-cols-3 gap-4 text-center"
         >
-          <div className="flex flex-col items-center">
-            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-500">Founder I</span>
-            <span className="text-xs uppercase font-display tracking-[0.2em] text-zinc-300 font-semibold mt-1">RAHMATULLAH</span>
+          <div className="glass-card p-4 rounded-sm">
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Founder I</span>
+            <span className="text-xs uppercase font-display tracking-[0.2em] text-white font-semibold mt-1 block">RAHMATULLAH</span>
           </div>
-          <div className="flex flex-col items-center border-x border-zinc-800/60">
-            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-500">Founder II</span>
-            <span className="text-xs uppercase font-display tracking-[0.2em] text-zinc-300 font-semibold mt-1">FAHEEM</span>
+          <div className="glass-card p-4 rounded-sm">
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Founder II</span>
+            <span className="text-xs uppercase font-display tracking-[0.2em] text-white font-semibold mt-1 block">FAHEEM</span>
           </div>
-          <div className="flex flex-col items-center">
-            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-500">Founder III</span>
-            <span className="text-xs uppercase font-display tracking-[0.2em] text-zinc-300 font-semibold mt-1">REFNISE</span>
+          <div className="glass-card p-4 rounded-sm">
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Founder III</span>
+            <span className="text-xs uppercase font-display tracking-[0.2em] text-white font-semibold mt-1 block">REFNISE</span>
           </div>
         </motion.div>
       </motion.div>
@@ -250,7 +252,7 @@ export const CinematicHero: React.FC = () => {
         aria-label="Scroll to content"
       >
         <span className="text-[9px] uppercase tracking-[0.3em] font-mono font-medium">Scroll</span>
-        <div className="w-5 h-9 rounded-full border border-zinc-700/90 flex items-start justify-center p-1 group-hover:border-dynasty-gold/60 transition-colors">
+        <div className="w-5 h-9 rounded-full border border-white/20 flex items-start justify-center p-1 group-hover:border-dynasty-gold/60 transition-colors">
           <motion.div
             animate={{ y: [0, 12, 0] }}
             transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}

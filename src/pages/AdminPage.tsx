@@ -242,7 +242,7 @@ export const AdminPage: React.FC = () => {
               <Shield className="w-6 h-6" />
             </div>
             <h1 className="font-display font-bold text-2xl uppercase tracking-wider text-white">
-              TRIAQOON EXECUTIVE
+              TRIAQOOON EXECUTIVE
             </h1>
             <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-dynasty-gold">
               Dynasty Management Console
@@ -311,7 +311,7 @@ export const AdminPage: React.FC = () => {
               <span>Sovereign Executive Mode</span>
             </div>
             <h1 className="font-display font-bold text-2xl uppercase tracking-wider text-white mt-1">
-              TRIAQOON DYNASTY MANAGEMENT CONSOLE
+              TRIAQOOON DYNASTY MANAGEMENT CONSOLE
             </h1>
           </div>
 

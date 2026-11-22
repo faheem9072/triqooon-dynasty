@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Cpu, GitBranch, Layers, ShieldCheck, Zap } from 'lucide-react';
+import { CheckCircle2, GitBranch, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useDynasty } from '../../context/DynastyContext';
 
 export const ApproachSection: React.FC = () => {
@@ -8,14 +9,15 @@ export const ApproachSection: React.FC = () => {
   const [activeStep, setActiveStep] = useState<number>(0);
 
   return (
-    <section className="relative py-28 bg-dynasty-900 border-t border-zinc-800 overflow-hidden">
-      {/* Background Architectural Grid */}
-      <div className="absolute inset-0 architectural-grid-fine opacity-20 pointer-events-none" />
+    <section className="relative py-28 bg-dynasty-950 border-t border-white/10 overflow-hidden">
+      {/* Radiant Color Glows */}
+      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] ambient-glow-blue blur-[120px] pointer-events-none opacity-30" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] ambient-glow-gold blur-[120px] pointer-events-none opacity-30" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-dynasty-950 border border-dynasty-gold/30 text-dynasty-gold-light text-[10px] font-mono uppercase tracking-[0.3em] mb-4">
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-card text-dynasty-gold-light text-[10px] font-mono uppercase tracking-[0.3em] mb-4">
             <GitBranch className="w-3.5 h-3.5 text-dynasty-gold" />
             <span>Methodology & Lifecycle Engine</span>
           </div>
@@ -24,14 +26,14 @@ export const ApproachSection: React.FC = () => {
             FROM IDEAS TO INDUSTRIES.
           </h2>
 
-          <p className="text-sm sm:text-base text-zinc-400 font-light max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-zinc-300 font-light max-w-2xl mx-auto leading-relaxed">
             Our disciplined five-step venture execution engine transitions raw market insight into durable, autonomous, and scalable commercial organizations.
           </p>
         </div>
 
         {/* 5-Step Horizontal Progress Bar & Navigation */}
         <div className="relative mb-16 hidden lg:block">
-          <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-zinc-800 -translate-y-1/2 z-0" />
+          <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-white/10 -translate-y-1/2 z-0" />
           <div
             className="absolute top-1/2 left-0 h-[2px] bg-gradient-to-r from-dynasty-gold to-dynasty-gold-light -translate-y-1/2 z-0 transition-all duration-500"
             style={{ width: `${(activeStep / (approach.length - 1)) * 100}%` }}
@@ -50,8 +52,8 @@ export const ApproachSection: React.FC = () => {
                 <div
                   className={`w-12 h-12 rounded-full border-2 flex items-center justify-center font-mono font-bold text-xs transition-all duration-300 ${
                     activeStep === idx
-                      ? 'border-dynasty-gold bg-dynasty-950 text-dynasty-gold shadow-[0_0_20px_rgba(197,168,128,0.3)]'
-                      : 'border-zinc-700 bg-dynasty-900 text-zinc-400 group-hover:border-zinc-500'
+                      ? 'border-dynasty-gold bg-dynasty-950 text-dynasty-gold shadow-[0_0_20px_rgba(197,168,128,0.4)]'
+                      : 'border-white/20 glass-card text-zinc-400 group-hover:border-white/40'
                   }`}
                 >
                   {step.step}
@@ -68,10 +70,8 @@ export const ApproachSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Active Step Showcase Card */}
-        <div className="rounded-sm bg-dynasty-950 border border-dynasty-gold/30 p-8 sm:p-12 relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-dynasty-gold/5 rounded-full blur-[100px] pointer-events-none" />
-
+        {/* Active Step Showcase Glass Card */}
+        <div className="rounded-xl glass-card p-8 sm:p-12 relative overflow-hidden shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center space-x-3">
@@ -97,8 +97,8 @@ export const ApproachSection: React.FC = () => {
                 {approach[activeStep].description}
               </p>
 
-              <div className="pt-4 border-t border-zinc-800/80">
-                <span className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 block mb-3">
+              <div className="pt-4 border-t border-white/10">
+                <span className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-400 block mb-3">
                   Strategic Deliverables & Milestones:
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -113,8 +113,8 @@ export const ApproachSection: React.FC = () => {
             </div>
 
             {/* Right Column: Architectural Visual Representation */}
-            <div className="lg:col-span-5 flex flex-col items-center justify-center p-6 bg-dynasty-900/60 border border-zinc-800 rounded-sm">
-              <div className="w-20 h-20 rounded-full bg-dynasty-950 border border-dynasty-gold/40 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(197,168,128,0.15)]">
+            <div className="lg:col-span-5 flex flex-col items-center justify-center p-8 glass-card rounded-xl">
+              <div className="w-20 h-20 rounded-full glass-pill flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(197,168,128,0.2)]">
                 <span className="font-display font-bold text-2xl text-dynasty-gold-light">
                   {approach[activeStep].step}
                 </span>
@@ -133,24 +133,35 @@ export const ApproachSection: React.FC = () => {
                   type="button"
                   disabled={activeStep === 0}
                   onClick={() => setActiveStep(prev => Math.max(0, prev - 1))}
-                  className="px-3 py-1.5 rounded bg-zinc-800 text-xs font-mono uppercase tracking-wider text-zinc-300 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-zinc-700 transition-colors"
+                  className="px-3.5 py-1.5 rounded glass-card text-xs font-mono uppercase tracking-wider text-zinc-300 disabled:opacity-30 disabled:cursor-not-allowed hover:text-white transition-colors"
                 >
                   Previous
                 </button>
-                <span className="text-xs font-mono text-zinc-500">
+                <span className="text-xs font-mono text-zinc-400">
                   {activeStep + 1} / {approach.length}
                 </span>
                 <button
                   type="button"
                   disabled={activeStep === approach.length - 1}
                   onClick={() => setActiveStep(prev => Math.min(approach.length - 1, prev + 1))}
-                  className="px-3 py-1.5 rounded bg-dynasty-gold text-xs font-mono uppercase tracking-wider text-dynasty-950 font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:brightness-110 transition-colors"
+                  className="px-3.5 py-1.5 rounded bg-dynasty-gold text-xs font-mono uppercase tracking-wider text-dynasty-950 font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:brightness-110 transition-colors"
                 >
                   Next Phase
                 </button>
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Bottom CTA to Ventures */}
+        <div className="mt-16 text-center">
+          <Link
+            to="/ventures"
+            className="inline-flex items-center space-x-2 text-xs uppercase tracking-[0.2em] font-mono text-zinc-400 hover:text-dynasty-gold border-b border-white/20 hover:border-dynasty-gold pb-1 transition-all"
+          >
+            <span>See How This Engine Powers Our Ventures</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
     </section>

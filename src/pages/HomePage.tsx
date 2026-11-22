@@ -6,7 +6,6 @@ import { EcosystemSection } from '../components/home/EcosystemSection';
 import { ApproachSection } from '../components/home/ApproachSection';
 import { FutureVenturesSection } from '../components/home/FutureVenturesSection';
 import { PrinciplesSection } from '../components/home/PrinciplesSection';
-import { ContactSection } from '../components/home/ContactSection';
 
 export const HomePage: React.FC = () => {
   return (
@@ -18,7 +17,6 @@ export const HomePage: React.FC = () => {
       <ApproachSection />
       <FutureVenturesSection />
       <PrinciplesSection />
-      <ContactSection />
     </div>
   );
 };

@@ -1,12 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Globe, Cpu, ShoppingBag, Sparkles, Zap, TrendingUp, Compass, ArrowUpRight } from 'lucide-react';
+import { Globe, Cpu, ShoppingBag, Sparkles, Zap, TrendingUp, Compass } from 'lucide-react';
 import { useDynasty } from '../../context/DynastyContext';
 
 export const FutureVenturesSection: React.FC = () => {
   const { futureCategories } = useDynasty();
 
-  // Helper to map icon names
   const getIcon = (name: string) => {
     switch (name) {
       case 'Cpu':
@@ -26,13 +25,14 @@ export const FutureVenturesSection: React.FC = () => {
   };
 
   return (
-    <section className="relative py-28 bg-dynasty-950 border-t border-zinc-800 overflow-hidden">
-      <div className="absolute inset-0 architectural-grid opacity-15 pointer-events-none" />
+    <section className="relative py-28 bg-dynasty-950 border-t border-white/10 overflow-hidden">
+      {/* Radiant Color Glow */}
+      <div className="absolute top-1/2 left-1/3 w-[500px] h-[500px] ambient-glow-purple blur-[140px] pointer-events-none opacity-30" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-dynasty-900 border border-dynasty-gold/30 text-dynasty-gold-light text-[10px] font-mono uppercase tracking-[0.3em] mb-4">
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-card text-dynasty-gold-light text-[10px] font-mono uppercase tracking-[0.3em] mb-4">
             <Compass className="w-3.5 h-3.5 text-dynasty-gold" />
             <span>Horizon Horizons</span>
           </div>
@@ -41,7 +41,7 @@ export const FutureVenturesSection: React.FC = () => {
             THE DYNASTY IS JUST GETTING STARTED.
           </h2>
 
-          <div className="p-4 rounded-sm bg-dynasty-900/60 border border-zinc-800 max-w-xl mx-auto mb-4">
+          <div className="p-5 rounded-xl glass-card max-w-xl mx-auto mb-4">
             <p className="font-display text-base sm:text-lg text-dynasty-gold-light italic">
               "We are not limited to one industry. We are driven by opportunities worth building."
             </p>
@@ -63,14 +63,14 @@ export const FutureVenturesSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1, duration: 0.6 }}
-                className="group relative p-7 rounded-sm bg-dynasty-900/40 border border-zinc-800/80 hover:border-dynasty-gold/50 transition-all duration-400 flex flex-col justify-between hover:bg-dynasty-900/70"
+                className="group relative p-7 rounded-xl glass-card glass-card-hover flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-10 h-10 rounded-sm bg-dynasty-950 border border-zinc-800 flex items-center justify-center text-dynasty-gold group-hover:border-dynasty-gold transition-colors">
-                      <IconComponent className="w-5 h-5" />
+                    <div className="w-12 h-12 rounded-xl glass-pill flex items-center justify-center text-dynasty-gold group-hover:border-dynasty-gold transition-colors">
+                      <IconComponent className="w-6 h-6" />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400">
                       Sector 0{idx + 1}
                     </span>
                   </div>
@@ -79,21 +79,21 @@ export const FutureVenturesSection: React.FC = () => {
                     {category.name}
                   </h3>
 
-                  <p className="text-xs text-zinc-400 font-light leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-zinc-300 font-light leading-relaxed mb-6">
                     {category.description}
                   </p>
                 </div>
 
                 <div>
-                  <div className="pt-4 border-t border-zinc-800/80">
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-500 block mb-2">
+                  <div className="pt-4 border-t border-white/10">
+                    <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block mb-2">
                       Target Focus Vectors:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {category.focusAreas.map((area, aIdx) => (
                         <span
                           key={aIdx}
-                          className="px-2 py-0.5 rounded-sm bg-dynasty-950 border border-zinc-800 text-[10px] text-zinc-300 font-mono"
+                          className="px-2.5 py-1 rounded-md glass-pill text-[10px] text-zinc-200 font-mono"
                         >
                           {area}
                         </span>

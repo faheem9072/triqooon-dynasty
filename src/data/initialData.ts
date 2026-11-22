@@ -1,7 +1,7 @@
 import { SiteSettings, Founder, Venture, FutureCategory, Principle, ApproachStep, Inquiry } from '../types';
 
 export const INITIAL_SETTINGS: SiteSettings = {
-  brandName: "TRIAQOON DYNASTY",
+  brandName: "TRIAQOOON DYNASTY",
   primaryStatement: "Three Founders. One Dynasty.",
   secondaryStatement: "Building Beyond Limits.",
   heroHeadline: "WE DON'T JUST BUILD BUSINESSES.\nWE BUILD A DYNASTY.",
@@ -12,13 +12,13 @@ export const INITIAL_SETTINGS: SiteSettings = {
   philosophy: "Think Big. Build Smart. Scale Beyond.",
   foundersHeadline: "THREE MINDS. ONE AMBITION.",
   foundersStatement: "Different perspectives. Shared ambition. One direction.",
-  contactHeadline: "LET'S BUILD SOMETHING THAT LASTS.",
-  contactCopy: "We believe meaningful businesses are built through the right ideas, people and partnerships.",
-  contactEmail: "contact@triaqoon.com",
+  contactHeadline: "THE DYNASTY CONGLOMERATE",
+  contactCopy: "Strategic multi-venture group governing enterprise and consumer innovations.",
+  contactEmail: "executive@triaqooon.com",
   socialLinks: {
-    twitter: "https://x.com/triaqoon",
-    linkedin: "https://linkedin.com/company/triaqoon-dynasty",
-    instagram: "https://instagram.com/triaqoon",
+    twitter: "https://x.com/triaqooon",
+    linkedin: "https://linkedin.com/company/triaqooon-dynasty",
+    instagram: "https://instagram.com/triaqooon",
   }
 };
 
@@ -29,7 +29,7 @@ export const INITIAL_FOUNDERS: Founder[] = [
     role: "Co-Founder • Strategic Vision (Placeholder)",
     bio: "Placeholder for official biography. Focused on overarching group strategy, portfolio architecture, and long-term capital allocation across the Dynasty ventures.",
     philosophy: "Calculated foresight turns ambitious visions into unshakeable realities.",
-    story: "As a co-founder of TRIAQOON DYNASTY, Rahmatullah contributes strategic governance and vision alignment. (This profile content can be fully edited via the Admin Console).",
+    story: "As a co-founder of TRIAQOOON DYNASTY, Rahmatullah contributes strategic governance and vision alignment. (This profile content can be fully edited via the Admin Console).",
     image: "/assets/images/founder-placeholder.svg",
     order: 1
   },
@@ -64,7 +64,7 @@ export const INITIAL_VENTURES: Venture[] = [
     category: "Digital Services",
     status: "Active",
     shortDescription: "A business and digital services venture delivering high-performance web platforms, digital systems, and enterprise technology solutions.",
-    fullDescription: "KORE operates as the digital flagship within TRIAQOON DYNASTY. Specializing in high-end web platforms, bespoke software architecture, and modern digital business solutions, KORE builds the technological foundations that power modern ventures.",
+    fullDescription: "KORE operates as the digital flagship within TRIAQOOON DYNASTY. Specializing in high-end web platforms, bespoke software architecture, and modern digital business solutions, KORE builds the technological foundations that power modern ventures.",
     services: [
       "Custom Web Engineering & Web Applications",
       "Digital Transformation & System Architecture",
@@ -73,8 +73,8 @@ export const INITIAL_VENTURES: Venture[] = [
       "Strategic Digital Consultation"
     ],
     logoUrl: "",
-    previewImage: "/assets/images/triaqoon-hq-panoramic.jpg",
-    websiteUrl: "https://kore.dynasty",
+    previewImage: "", // HQ images removed as requested
+    websiteUrl: "",
     foundedYear: "2024",
     highlights: [
       "End-to-End Digital Engineering Capabilities",
@@ -87,11 +87,11 @@ export const INITIAL_VENTURES: Venture[] = [
     id: "wooobey",
     slug: "wooobey",
     name: "WOOOBEY",
-    tagline: "Next-Phase Commercial Venture & Brand Platform",
+    tagline: "Strategic Multi-Vertical Commercial Venture",
     category: "Consumer & Enterprise Brands",
     status: "In Development",
     shortDescription: "A separate business venture currently undergoing proprietary development, brand architecture, and target market validation.",
-    fullDescription: "WOOOBEY is a strategic commercial initiative developed under the TRIAQOON DYNASTY umbrella. Managed in an active incubation phase, its operational framework, offerings, and customer touchpoints are being crafted to disrupt target industry channels.",
+    fullDescription: "WOOOBEY is a strategic commercial initiative developed under the TRIAQOOON DYNASTY umbrella. Managed in an active incubation phase, its operational framework, offerings, and customer touchpoints are being crafted to disrupt target industry channels.",
     services: [
       "Proprietary Venture Model Under Incubation",
       "Category Strategy & Market Positioning",
@@ -99,7 +99,7 @@ export const INITIAL_VENTURES: Venture[] = [
       "Omnichannel Deployment Engine"
     ],
     logoUrl: "",
-    previewImage: "/assets/images/triaqoon-hq-front.jpg",
+    previewImage: "", // HQ images removed as requested
     websiteUrl: "",
     foundedYear: "2025",
     highlights: [
@@ -125,7 +125,7 @@ export const INITIAL_VENTURES: Venture[] = [
       "Data-Driven Consumer Experience"
     ],
     logoUrl: "",
-    previewImage: "/assets/images/triaqoon-citadel-aerial.jpg",
+    previewImage: "", // HQ images removed as requested
     websiteUrl: "",
     foundedYear: "2025",
     highlights: [
@@ -186,7 +186,7 @@ export const INITIAL_APPROACH: ApproachStep[] = [
     step: "05",
     title: "EXPAND",
     subtitle: "Enter New Markets & Widen the Dynasty Ecosystem",
-    description: "Successful ventures do not remain isolated; they cross-pollinate, expand internationally, and solidify TRIAQOON DYNASTY as a diversified conglomerate.",
+    description: "Successful ventures do not remain isolated; they cross-pollinate, expand internationally, and solidify TRIAQOOON DYNASTY as a diversified conglomerate.",
     details: [
       "Cross-venture strategic synergies",
       "Geographic & vertical expansion",
@@ -279,27 +279,4 @@ export const INITIAL_PRINCIPLES: Principle[] = [
   }
 ];
 
-export const INITIAL_INQUIRIES: Inquiry[] = [
-  {
-    id: "inq-1",
-    type: "partnership",
-    name: "Alexander Vance",
-    email: "alexander@vanceholdings.ch",
-    organization: "Vance Global Capital",
-    subject: "Strategic Synergy & Commercial Alliance",
-    message: "We have been monitoring TRIAQOON DYNASTY's multi-venture framework. We would appreciate an introductory meeting with the founders to discuss co-investment opportunities in upcoming ventures.",
-    createdAt: "2026-11-20T14:30:00Z",
-    status: "unread"
-  },
-  {
-    id: "inq-2",
-    type: "proposal",
-    name: "Elena Rostova",
-    email: "e.rostova@techvector.io",
-    organization: "TechVector Global",
-    subject: "KORE Digital Services Partnership Proposal",
-    message: "We are seeking high-tier enterprise development for our European operations and believe KORE is uniquely positioned to handle our system architecture.",
-    createdAt: "2026-11-18T09:15:00Z",
-    status: "read"
-  }
-];
+export const INITIAL_INQUIRIES: Inquiry[] = [];

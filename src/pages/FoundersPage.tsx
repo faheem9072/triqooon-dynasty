@@ -1,22 +1,22 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Quote, Sparkles, Shield, Compass, Edit3, ArrowRight } from 'lucide-react';
+import { Quote, Sparkles, Edit3, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useDynasty } from '../context/DynastyContext';
 import { Founder } from '../types';
 
 export const FoundersPage: React.FC = () => {
   const { founders, settings } = useDynasty();
-  const [activeTab, setActiveTab] = useState<'all' | string>('all');
 
   return (
     <div className="pt-28 pb-20 bg-dynasty-950 min-h-screen">
       {/* Header */}
-      <section className="relative py-20 overflow-hidden border-b border-zinc-800">
+      <section className="relative py-20 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 architectural-grid opacity-20 pointer-events-none" />
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] ambient-glow-gold blur-[140px] pointer-events-none opacity-30" />
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-dynasty-900 border border-dynasty-gold/30 text-dynasty-gold-light text-[10px] font-mono uppercase tracking-[0.3em] mb-6">
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-card text-dynasty-gold-light text-[10px] font-mono uppercase tracking-[0.3em] mb-6">
             <Sparkles className="w-3.5 h-3.5 text-dynasty-gold" />
             <span>Executive Leadership Triumvirate</span>
           </div>
@@ -30,7 +30,7 @@ export const FoundersPage: React.FC = () => {
           </p>
 
           <div className="mt-6 flex justify-center">
-            <span className="text-[11px] font-mono text-zinc-400 bg-dynasty-900 px-4 py-1.5 rounded-full border border-zinc-800">
+            <span className="text-[11px] font-mono text-zinc-400 glass-card px-4 py-1.5 rounded-full">
               *All roles, biographies, and narratives are editable via the Executive Admin Console.
             </span>
           </div>
@@ -53,13 +53,13 @@ export const FoundersPage: React.FC = () => {
             >
               {/* Portrait Side */}
               <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'}`}>
-                <div className="relative group rounded-sm bg-dynasty-900 border border-zinc-800 hover:border-dynasty-gold/40 p-4 transition-all duration-500 shadow-2xl">
+                <div className="relative group rounded-xl glass-card p-5 transition-all duration-500 shadow-2xl">
                   {/* Decorative Roman Numeral */}
-                  <div className="absolute top-6 right-6 font-display font-bold text-4xl text-zinc-800 group-hover:text-dynasty-gold/30 transition-colors z-10">
+                  <div className="absolute top-6 right-6 font-display font-bold text-4xl text-white/10 group-hover:text-dynasty-gold/30 transition-colors z-10">
                     0{idx + 1}
                   </div>
 
-                  <div className="relative aspect-[4/5] rounded-sm overflow-hidden bg-dynasty-950 border border-zinc-800/80">
+                  <div className="relative aspect-[4/5] rounded-lg overflow-hidden bg-black/40 border border-white/10">
                     <img
                       src={founder.image || '/assets/images/founder-placeholder.svg'}
                       alt={founder.name}
@@ -93,20 +93,20 @@ export const FoundersPage: React.FC = () => {
               {/* Information Side */}
               <div className={`lg:col-span-7 space-y-6 ${idx % 2 === 1 ? 'lg:order-1' : 'lg:order-2'}`}>
                 <div>
-                  <div className="inline-flex items-center space-x-2 px-3 py-1 rounded bg-dynasty-900 border border-zinc-800 text-[10px] font-mono uppercase tracking-[0.2em] text-dynasty-gold mb-3">
+                  <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full glass-pill text-[10px] font-mono uppercase tracking-[0.2em] text-dynasty-gold mb-3">
                     <span>Operational Equilibrium</span>
                   </div>
                   <h2 className="font-display font-bold text-3xl sm:text-4xl uppercase tracking-wider text-white">
                     {founder.name}
                   </h2>
-                  <h4 className="text-sm font-mono uppercase tracking-[0.18em] text-zinc-400 mt-1">
+                  <h4 className="text-sm font-mono uppercase tracking-[0.18em] text-zinc-300 mt-1">
                     {founder.role}
                   </h4>
                 </div>
 
                 {/* Biography */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-500 block">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400 block">
                     Biographical Overview
                   </span>
                   <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
@@ -114,33 +114,33 @@ export const FoundersPage: React.FC = () => {
                   </p>
                 </div>
 
-                {/* Philosophy Callout */}
-                <div className="p-6 rounded-sm bg-dynasty-900/60 border border-dynasty-gold/30 relative">
-                  <Quote className="w-5 h-5 text-dynasty-gold/40 mb-2" />
+                {/* Philosophy Callout with Glassmorphism */}
+                <div className="p-6 rounded-xl glass-card border-dynasty-gold/30 relative">
+                  <Quote className="w-5 h-5 text-dynasty-gold/50 mb-2" />
                   <p className="text-sm sm:text-base italic font-serif text-dynasty-gold-light leading-relaxed">
                     "{founder.philosophy}"
                   </p>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 block mt-3">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400 block mt-3">
                     Guiding Executive Tenet
                   </span>
                 </div>
 
                 {/* Individual Story & Vision */}
                 <div className="space-y-2 pt-2">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-500 block">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-zinc-400 block">
                     Individual Story & Long-Term Focus
                   </span>
-                  <p className="text-sm text-zinc-400 font-light leading-relaxed">
+                  <p className="text-sm text-zinc-300 font-light leading-relaxed">
                     {founder.story}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-zinc-800/80 flex items-center space-x-4">
+                <div className="pt-4 border-t border-white/10 flex items-center space-x-4">
                   <Link
-                    to="/contact"
-                    className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-sm bg-dynasty-900 border border-zinc-700 hover:border-dynasty-gold text-xs font-mono uppercase tracking-wider text-white transition-colors"
+                    to="/ventures"
+                    className="inline-flex items-center space-x-2 px-6 py-3 rounded-sm glass-card hover:border-dynasty-gold text-xs font-mono uppercase tracking-wider text-white transition-colors"
                   >
-                    <span>Request Executive Consultation</span>
+                    <span>Explore Associated Ventures</span>
                     <ArrowRight className="w-3.5 h-3.5 text-dynasty-gold" />
                   </Link>
                 </div>
@@ -150,7 +150,7 @@ export const FoundersPage: React.FC = () => {
         </div>
 
         {/* The Tri-Pillar Synergy Conclusion */}
-        <div className="mt-28 p-8 sm:p-12 rounded-sm bg-dynasty-900/40 border border-dynasty-gold/30 text-center max-w-4xl mx-auto">
+        <div className="mt-28 p-8 sm:p-12 rounded-xl glass-card border-dynasty-gold/30 text-center max-w-4xl mx-auto shadow-2xl">
           <span className="font-mono text-xs uppercase tracking-[0.3em] text-dynasty-gold block mb-3">
             The Three-Founder Compact
           </span>

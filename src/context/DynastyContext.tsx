@@ -47,12 +47,12 @@ interface DynastyContextType {
 
 const DynastyContext = createContext<DynastyContextType | undefined>(undefined);
 
-const ADMIN_PASS_KEY = 'triaqoon_admin_auth';
-const SETTINGS_KEY = 'triaqoon_settings_v1';
-const FOUNDERS_KEY = 'triaqoon_founders_v1';
-const VENTURES_KEY = 'triaqoon_ventures_v1';
-const CATEGORIES_KEY = 'triaqoon_categories_v1';
-const INQUIRIES_KEY = 'triaqoon_inquiries_v1';
+const ADMIN_PASS_KEY = 'triaqooon_admin_auth';
+const SETTINGS_KEY = 'triaqooon_settings_v2';
+const FOUNDERS_KEY = 'triaqooon_founders_v2';
+const VENTURES_KEY = 'triaqooon_ventures_v2';
+const CATEGORIES_KEY = 'triaqooon_categories_v2';
+const INQUIRIES_KEY = 'triaqooon_inquiries_v2';
 
 export const DynastyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [settings, setSettings] = useState<SiteSettings>(() => {
