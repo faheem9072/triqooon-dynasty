@@ -27,11 +27,11 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-[#F5F5F7] mb-6">
-            ABOUT TRIAQOOON DYNASTY
+            ABOUT US
           </h1>
 
           <p className="text-base sm:text-xl text-zinc-300 font-light max-w-3xl mx-auto leading-relaxed">
-            {settings.brandName} is an independent, multi-venture business group founded by three partners committed to building, acquiring, and scaling commercial ventures into a cohesive, high-impact global enterprise.
+            {settings.aboutSummary}
           </p>
         </div>
       </section>
@@ -41,54 +41,58 @@ export const AboutPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           <div className="p-7 rounded-xl glass-card glass-card-hover">
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-dynasty-gold block mb-2">
-              Vision Statement
-            </span>
-            <p className="font-display font-semibold text-lg text-white mb-2">
-              "{settings.visionMainStatement}"
-            </p>
-            <p className="text-xs text-zinc-400 font-light">
-              Our perpetual north star guiding long-term capital and resource distribution.
-            </p>
-          </div>
-
-          <div className="p-7 rounded-xl glass-card glass-card-hover">
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-dynasty-gold block mb-2">
-              Mission Statement
+              Our Mission
             </span>
             <p className="font-display font-semibold text-lg text-white mb-2">
               "{settings.missionStatement}"
             </p>
             <p className="text-xs text-zinc-400 font-light">
-              Relentless pursuit of commercial innovation, high leverage, and sustainable value.
+              Relentless focus on dependable products, honest deals, and real customer value.
             </p>
           </div>
 
           <div className="p-7 rounded-xl glass-card glass-card-hover">
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-dynasty-gold block mb-2">
-              Brand Philosophy
+              Our Vision
             </span>
             <p className="font-display font-semibold text-lg text-white mb-2">
-              "{settings.philosophy}"
+              "{settings.visionMainStatement}"
             </p>
             <p className="text-xs text-zinc-400 font-light">
-              Disciplined foresight, agile engineering, and unbounded scalable growth.
+              Building respected businesses across multiple sectors with long-term discipline.
             </p>
           </div>
 
           <div className="p-7 rounded-xl glass-card glass-card-hover">
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-dynasty-gold block mb-2">
-              Primary Declaration
+              Our Values
             </span>
-            <p className="font-display font-semibold text-lg text-white mb-2">
-              "{settings.primaryStatement}"
-            </p>
-            <p className="text-xs text-zinc-400 font-light">
-              {settings.secondaryStatement} — Three co-founders operating with absolute alignment.
-            </p>
+            <ul className="space-y-2 text-xs text-zinc-200 font-light mt-2">
+              {settings.valuesList.map((val, i) => (
+                <li key={i} className="flex items-start space-x-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-dynasty-gold mt-1.5 flex-shrink-0" />
+                  <span>{val}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="p-7 rounded-xl glass-card glass-card-hover">
+            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-dynasty-gold block mb-2">
+              Why Choose Us
+            </span>
+            <ul className="space-y-2 text-xs text-zinc-200 font-light mt-2">
+              {settings.whyChooseUs.map((item, i) => (
+                <li key={i} className="flex items-start space-x-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-dynasty-gold mt-1.5 flex-shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Architectural Citadel Spotlight: Proudly Highlighting TRIAQOOON HEADQUARTERS */}
+        {/* Architectural Citadel Spotlight: Proudly Highlighting TRIQOOON HEADQUARTERS */}
         <div className="rounded-xl glass-card p-8 sm:p-12 mb-20 overflow-hidden relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-6">
@@ -96,10 +100,10 @@ export const AboutPage: React.FC = () => {
                 The Group Citadel
               </span>
               <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wider text-white">
-                TRIAQOOON DYNASTY GLOBAL HEADQUARTERS
+                TRIQOOON DYNASTY GLOBAL HEADQUARTERS
               </h2>
               <p className="text-sm text-zinc-300 font-light leading-relaxed">
-                The TRIAQOOON DYNASTY Headquarters estate represents the sovereign home and strategic base for the group. Designed as a neoclassical citadel, it stands as the central hub where founders Rahmatullah, Faheem, and Refnise govern group assets, incubate new brands, and direct global venture scaling.
+                The TRIQOOON DYNASTY Headquarters estate represents the sovereign home and strategic base for the group. Designed as a neoclassical citadel, it stands as the central hub where founders Rahmatullah, Faheem, and Refnise govern group assets, incubate new brands, and direct global venture scaling.
               </p>
               <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
                 <div className="p-4 rounded-lg glass-pill">
@@ -117,11 +121,11 @@ export const AboutPage: React.FC = () => {
               <div className="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl">
                 <img
                   src="/assets/images/triaqoon-hq-front.jpg"
-                  alt="TRIAQOOON DYNASTY HQ"
+                  alt="TRIQOOON DYNASTY HQ"
                   className="w-full h-full object-cover filter contrast-110 hover:scale-105 transition-all duration-700"
                 />
                 <div className="absolute bottom-3 left-3 right-3 p-3 glass-card rounded-lg text-[10px] font-mono text-zinc-300 flex justify-between items-center">
-                  <span>TRIAQOOON DYNASTY HEADQUARTERS</span>
+                  <span>TRIQOOON DYNASTY HEADQUARTERS</span>
                   <span className="text-dynasty-gold font-bold">SOVEREIGN ESTATE</span>
                 </div>
               </div>

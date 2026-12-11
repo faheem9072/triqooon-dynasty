@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ShieldCheck, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useDynasty } from '../../context/DynastyContext';
 
 export const Footer: React.FC = () => {
@@ -11,7 +11,7 @@ export const Footer: React.FC = () => {
     { label: 'About', path: '/about' },
     { label: 'Founders', path: '/founders' },
     { label: 'Our Vision', path: '/vision' },
-    { label: 'Ventures', path: '/ventures' },
+    { label: 'Businesses', path: '/ventures' },
     { label: 'Our Approach', path: '/approach' },
   ];
 
@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
               <div className="w-10 h-10 rounded-sm bg-dynasty-900/80 border border-dynasty-gold/30 flex items-center justify-center p-1.5 transition-all duration-300 group-hover:border-dynasty-gold">
                 <img
                   src="/assets/favicon.svg"
-                  alt="Triaqooon Dynasty"
+                  alt="Triqooon Dynasty"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -36,20 +36,20 @@ export const Footer: React.FC = () => {
                 <span className="font-display font-bold text-xl tracking-[0.25em] text-[#F5F5F7] block">
                   {settings.brandName}
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.35em] text-dynasty-gold font-medium block">
+                <span className="text-[10px] uppercase tracking-[0.3em] text-dynasty-gold font-medium block">
                   {settings.primaryStatement}
                 </span>
               </div>
             </Link>
 
             <p className="text-sm text-zinc-400 font-light leading-relaxed max-w-sm">
-              An independent multi-venture business group founded by three partners to architect, build, and scale transformative commercial enterprises into an enduring global empire.
+              {settings.shortIntro}
             </p>
 
             <div className="pt-2">
               <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full glass-card text-zinc-300 text-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="tracking-wide font-mono text-[11px]">Private Sovereign Conglomerate</span>
+                <span className="tracking-wide font-mono text-[11px]">{settings.workingHours}</span>
               </div>
             </div>
           </div>
@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
           {/* Navigation Links */}
           <div className="lg:col-span-3 flex flex-col space-y-4">
             <span className="text-xs uppercase tracking-[0.25em] text-dynasty-gold font-semibold font-mono">
-              Group Architecture
+              Navigation
             </span>
             <ul className="space-y-2.5">
               {navLinks.map((link) => (
@@ -73,10 +73,10 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Current Ventures */}
+          {/* Current Divisions */}
           <div className="lg:col-span-4 flex flex-col space-y-4">
             <span className="text-xs uppercase tracking-[0.25em] text-dynasty-gold font-semibold font-mono">
-              Dynasty Ventures
+              Our Businesses
             </span>
             <div className="space-y-3">
               {ventures.map((venture) => (
@@ -112,21 +112,31 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-          <div className="flex items-center space-x-2">
-            <span className="font-display tracking-[0.15em] text-zinc-300">
-              {settings.secondaryStatement}
-            </span>
-            <span className="text-zinc-600">•</span>
-            <span>&copy; {new Date().getFullYear()} {settings.brandName}. All Rights Reserved.</span>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+          <div>
+            <span>&copy; 2026 Triqooon Dynasty. All rights reserved.</span>
           </div>
 
-          <div className="flex items-center space-x-6">
+          <div className="flex items-center space-x-4 font-mono text-[11px]">
+            <Link
+              to="/privacy-policy"
+              className="text-zinc-400 hover:text-dynasty-gold transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-zinc-700">|</span>
+            <Link
+              to="/terms-and-conditions"
+              className="text-zinc-400 hover:text-dynasty-gold transition-colors"
+            >
+              Terms &amp; Conditions
+            </Link>
+            <span className="text-zinc-700">|</span>
             <Link
               to="/admin"
-              className="text-zinc-500 hover:text-dynasty-gold text-[11px] tracking-wider uppercase font-mono"
+              className="text-zinc-500 hover:text-dynasty-gold uppercase"
             >
-              Executive Console
+              Console
             </Link>
           </div>
         </div>

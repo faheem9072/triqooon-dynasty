@@ -145,7 +145,7 @@ export const VisionSection: React.FC = () => {
                   {/* Central Dynasty Core */}
                   <circle cx="200" cy="200" r="50" fill="url(#dynastyCoreGlow)" />
                   <circle cx="200" cy="200" r="32" fill="#0E1016" stroke="#C5A880" stroke-width="2" />
-                  <text x="200" y="196" fill="#F5F5F7" font-family="'Cinzel', serif" font-size="8.5" font-weight="bold" text-anchor="middle" letter-spacing="1.5">TRIAQOOON</text>
+                  <text x="200" y="196" fill="#F5F5F7" font-family="'Cinzel', serif" font-size="8.5" font-weight="bold" text-anchor="middle" letter-spacing="1.5">TRIQOOON</text>
                   <text x="200" y="208" fill="#C5A880" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" font-weight="600" text-anchor="middle" letter-spacing="2">DYNASTY</text>
 
                   {/* F1: Rahmatullah */}

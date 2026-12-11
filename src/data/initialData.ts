@@ -1,24 +1,43 @@
 import { SiteSettings, Founder, Venture, FutureCategory, Principle, ApproachStep, Inquiry } from '../types';
 
 export const INITIAL_SETTINGS: SiteSettings = {
-  brandName: "TRIAQOOON DYNASTY",
-  primaryStatement: "Three Founders. One Dynasty.",
+  brandName: "TRIQOOON DYNASTY",
+  primaryStatement: "Three Partners. Many Ventures. One Vision.",
   secondaryStatement: "Building Beyond Limits.",
-  heroHeadline: "WE DON'T JUST BUILD BUSINESSES.\nWE BUILD A DYNASTY.",
-  heroSupportingText: "An independent business group driven by three founders, united by one ambition — to create, build and scale businesses that shape the future.",
+  heroHeadline: "TRIQOOON DYNASTY",
+  heroSupportingText: "Triqooon Dynasty is a multi-business company founded by three entrepreneurs. We build, launch and grow businesses across different sectors, bringing quality products and services under one trusted name.",
+  shortIntro: "We believe strong businesses are built on trust, quality and teamwork. Each venture under Triqooon Dynasty is run with the same values: honesty, customer focus and long-term thinking.",
+  aboutSummary: "Triqooon Dynasty was founded by three partners who share one idea: to build many successful businesses together instead of just one. Combining our different skills and experience, we plan, start and manage ventures across multiple industries.",
   visionHeadline: "THE AMBITION IS BIGGER THAN ONE BUSINESS.",
-  visionMainStatement: "Our ambition is to build a billion-dollar business empire through multiple ventures, strategic opportunities, innovation and disciplined execution.",
-  missionStatement: "Create, Acquire and Scale Businesses That Shape the Future.",
+  visionMainStatement: "To grow into a respected business group with a diverse portfolio of ventures.",
+  missionStatement: "To create reliable, customer-focused businesses that deliver real value.",
   philosophy: "Think Big. Build Smart. Scale Beyond.",
+  valuesList: [
+    "Integrity in every deal",
+    "Quality in every product and service",
+    "Teamwork between partners",
+    "Long-term growth over quick profit"
+  ],
+  whyChooseUs: [
+    "Three partners, shared responsibility",
+    "Transparent business practices",
+    "Focus on quality and customer satisfaction",
+    "Strong support before and after sale"
+  ],
+  businessesIntro: "Triqooon Dynasty operates through separate business divisions, each focused on its own market.",
+  businessesOutro: "More ventures are planned as the group grows.",
   foundersHeadline: "THREE MINDS. ONE AMBITION.",
   foundersStatement: "Different perspectives. Shared ambition. One direction.",
-  contactHeadline: "THE DYNASTY CONGLOMERATE",
-  contactCopy: "Strategic multi-venture group governing enterprise and consumer innovations.",
-  contactEmail: "executive@triaqooon.com",
+  contactHeadline: "CONTACT",
+  contactCopy: "Triqooon Dynasty — Office & Working Hours",
+  contactAddress: "Spinning Mill, Chelembra",
+  contactPhone: "6282538776",
+  contactEmail: "contact@triqooon.com",
+  workingHours: "Monday to Saturday, 9:00 AM – 6:00 PM",
   socialLinks: {
-    twitter: "https://x.com/triaqooon",
-    linkedin: "https://linkedin.com/company/triaqooon-dynasty",
-    instagram: "https://instagram.com/triaqooon",
+    twitter: "https://x.com/triqooon",
+    linkedin: "https://linkedin.com/company/triqooon-dynasty",
+    instagram: "https://instagram.com/triqooon",
   }
 };
 
@@ -29,7 +48,7 @@ export const INITIAL_FOUNDERS: Founder[] = [
     role: "Co-Founder • Strategic Vision (Placeholder)",
     bio: "Placeholder for official biography. Focused on overarching group strategy, portfolio architecture, and long-term capital allocation across the Dynasty ventures.",
     philosophy: "Calculated foresight turns ambitious visions into unshakeable realities.",
-    story: "As a co-founder of TRIAQOOON DYNASTY, Rahmatullah contributes strategic governance and vision alignment. (This profile content can be fully edited via the Admin Console).",
+    story: "As a co-founder of TRIQOOON DYNASTY, Rahmatullah contributes strategic governance and vision alignment. (This profile content can be fully edited via the Admin Console).",
     image: "/assets/images/founder-placeholder.svg",
     order: 1
   },
@@ -59,79 +78,78 @@ export const INITIAL_VENTURES: Venture[] = [
   {
     id: "kore",
     slug: "kore",
-    name: "KORE",
-    tagline: "Enterprise Digital Architecture & Digital Services",
-    category: "Digital Services",
+    name: "Web Design & Development",
+    tagline: "KORE • Modern Websites & Full Online Stores",
+    category: "Division 01 • Digital & Web",
     status: "Active",
-    shortDescription: "A business and digital services venture delivering high-performance web platforms, digital systems, and enterprise technology solutions.",
-    fullDescription: "KORE operates as the digital flagship within TRIAQOOON DYNASTY. Specializing in high-end web platforms, bespoke software architecture, and modern digital business solutions, KORE builds the technological foundations that power modern ventures.",
+    shortDescription: "We design and build modern, fast and mobile-friendly websites for businesses, shops and brands. From simple company websites to full online stores, we help businesses build a strong online presence.",
+    fullDescription: "Operating as our Web Design & Development division (KORE), we design and build modern, fast and mobile-friendly websites for businesses, shops and brands. From simple company websites to full online stores, we help businesses build a strong online presence.",
     services: [
-      "Custom Web Engineering & Web Applications",
-      "Digital Transformation & System Architecture",
-      "Enterprise UI/UX Design & Brand Systems",
-      "Cloud Infrastructure & Performance Optimization",
-      "Strategic Digital Consultation"
+      "Modern, Fast & Mobile-Friendly Websites",
+      "Simple Company & Corporate Websites",
+      "Full Online Stores & E-Commerce Platforms",
+      "Strong Online Presence & Brand Web Systems"
     ],
     logoUrl: "",
-    previewImage: "", // HQ images removed as requested
+    previewImage: "",
     websiteUrl: "",
     foundedYear: "2024",
     highlights: [
-      "End-to-End Digital Engineering Capabilities",
-      "Scalable Micro-Architecture Foundations",
-      "Bespoke High-Converting Digital Platforms"
+      "Fast & Mobile-Friendly Performance",
+      "Tailored for Businesses, Shops & Brands",
+      "End-to-End Online Store Capabilities"
     ],
     isFeatured: true
   },
   {
     id: "wooobey",
     slug: "wooobey",
-    name: "WOOOBEY",
-    tagline: "Strategic Multi-Vertical Commercial Venture",
-    category: "Consumer & Enterprise Brands",
+    name: "Wooobey for Kids",
+    tagline: "WOOOBEY • Fun, Safe & Quality Products for Children",
+    category: "Division 02 • Kids & Parenting",
     status: "In Development",
-    shortDescription: "A separate business venture currently undergoing proprietary development, brand architecture, and target market validation.",
-    fullDescription: "WOOOBEY is a strategic commercial initiative developed under the TRIAQOOON DYNASTY umbrella. Managed in an active incubation phase, its operational framework, offerings, and customer touchpoints are being crafted to disrupt target industry channels.",
+    shortDescription: "Wooobey is our kids' brand, created for children and their parents. We bring fun, safe and quality products for kids, designed to make childhood brighter and parenting easier.",
+    fullDescription: "Wooobey is our kids' brand, created for children and their parents. We bring fun, safe and quality products for kids, designed to make childhood brighter and parenting easier.",
     services: [
-      "Proprietary Venture Model Under Incubation",
-      "Category Strategy & Market Positioning",
-      "Scalable Commercial Infrastructure",
-      "Omnichannel Deployment Engine"
+      "Fun & Engaging Products for Children",
+      "Safe, Tested & Quality Kids Essentials",
+      "Parent-Friendly Practical Solutions",
+      "Childhood-Focused Brand Experience"
     ],
     logoUrl: "",
-    previewImage: "", // HQ images removed as requested
+    previewImage: "",
     websiteUrl: "",
     foundedYear: "2025",
     highlights: [
-      "Dynamic Venture Architecture",
-      "High Growth Potential Sector",
-      "Comprehensive Dynasty Synergy"
+      "Created for Children and Parents",
+      "Safety & Quality First Standard",
+      "Designed to Make Parenting Easier"
     ],
     isFeatured: true
   },
   {
     id: "trendooox",
     slug: "trendooox",
-    name: "TRENDOOOX",
-    tagline: "Curated Trending Consumer Products & Smart Gadgets",
-    category: "E-Commerce & Retail",
+    name: "Smart Display Products",
+    tagline: "TRENDOOOX • Holographic LED Fans & Modern Displays",
+    category: "Division 03 • Display Technology",
     status: "Coming Soon",
-    shortDescription: "A trending-products and smart gadgets e-commerce venture engineered to curate, validate, and distribute the world's most sought-after lifestyle innovations.",
-    fullDescription: "TRENDOOOX monitors rapid market trends, social commerce signals, and consumer demands across international markets. Built around agile supply chains and viral product discovery, it delivers top-tier trending gadgets to modern global consumers.",
+    shortDescription: "Wall-mounted holographic LED fans and modern display products, sold online to homes and businesses.",
+    fullDescription: "Our Smart Display Products division (TRENDOOOX) brings wall-mounted holographic LED fans and modern display products, sold online to homes and businesses.",
     services: [
-      "High-Velocity Trending Gadget Curation",
-      "Direct-To-Consumer Global Distribution",
-      "Trend Sourcing & Quality Validation",
-      "Data-Driven Consumer Experience"
+      "Wall-Mounted Holographic LED Fans",
+      "Modern Commercial & Home Display Products",
+      "Direct Online Ordering & Delivery",
+      "Reliable Before & After Sale Support"
     ],
     logoUrl: "",
-    previewImage: "", // HQ images removed as requested
+    previewImage: "",
     websiteUrl: "",
     foundedYear: "2025",
     highlights: [
-      "Real-Time Consumer Trend Analysis",
-      "Agile Global Supply Chains",
-      "High Customer Satisfaction Benchmark"
+      "Next-Gen Holographic LED Visuals",
+      "Built for Both Homes & Businesses",
+      "Seamless Online Availability"
     ],
     isFeatured: true
   }
@@ -186,7 +204,7 @@ export const INITIAL_APPROACH: ApproachStep[] = [
     step: "05",
     title: "EXPAND",
     subtitle: "Enter New Markets & Widen the Dynasty Ecosystem",
-    description: "Successful ventures do not remain isolated; they cross-pollinate, expand internationally, and solidify TRIAQOOON DYNASTY as a diversified conglomerate.",
+    description: "Successful ventures do not remain isolated; they cross-pollinate, expand internationally, and solidify TRIQOOON DYNASTY as a diversified conglomerate.",
     details: [
       "Cross-venture strategic synergies",
       "Geographic & vertical expansion",
@@ -221,14 +239,14 @@ export const INITIAL_FUTURE_CATEGORIES: FutureCategory[] = [
     id: "consumer-brands",
     name: "Consumer Brands",
     description: "Premium everyday products designed with modern aesthetics, durability, and brand loyalty.",
-    focusAreas: ["Lifestyle Essentials", "Personal Care", "Modern Home Living"],
+    focusAreas: ["Lifestyle Essentials", "Kids & Family", "Modern Home Living"],
     iconName: "Sparkles"
   },
   {
     id: "innovation",
     name: "Innovation & Emerging Markets",
     description: "Disruptive business frontiers in high-growth developing economies and new market paradigms.",
-    focusAreas: ["FinTech Infrastructure", "Clean Innovation", "Frontier Commercial Vectors"],
+    focusAreas: ["Smart Displays", "Clean Innovation", "Frontier Commercial Vectors"],
     iconName: "Zap"
   },
   {
@@ -244,38 +262,38 @@ export const INITIAL_PRINCIPLES: Principle[] = [
   {
     id: "1",
     number: "01",
-    title: "Ambition Without Limits",
-    description: "We refuse to operate within conventional bounds. Our long-term mission requires bold thinking, daring capital allocation, and an appetite for monumental achievements."
+    title: "Integrity in Every Deal",
+    description: "Honesty and transparent business practices form the non-negotiable foundation of every partnership, transaction, and venture we run."
   },
   {
     id: "2",
     number: "02",
-    title: "Ownership Mindset",
-    description: "We act as long-term owners, not transient managers. Every decision is measured against multi-decade compounding rather than short-term convenience."
+    title: "Quality in Every Product & Service",
+    description: "From mobile-friendly websites to children's products and smart displays, we deliver reliable quality that customers can trust."
   },
   {
     id: "3",
     number: "03",
-    title: "Strategic Execution",
-    description: "Grand vision is worthless without flawless operational execution. We believe in meticulous planning, systematic follow-through, and unrelenting discipline."
+    title: "Teamwork Between Partners",
+    description: "Three entrepreneurs with shared responsibility — combining distinct skills and experience to plan, launch, and manage ventures together."
   },
   {
     id: "4",
     number: "04",
-    title: "Long-Term Thinking",
-    description: "Dynasties are not formed overnight. We invest with patience, build resilient foundations, and prioritize enduring strength over temporary hype."
+    title: "Long-Term Growth Over Quick Profit",
+    description: "We prioritize enduring trust, customer satisfaction, and sustainable growth rather than short-term wins."
   },
   {
     id: "5",
     number: "05",
-    title: "Innovation First",
-    description: "Static businesses fade. We continuously challenge our own business models, integrate modern technologies, and lead rather than follow market paradigms."
+    title: "Customer Focus & Support",
+    description: "Every business division is structured around real customer value, backed by strong support both before and after sale."
   },
   {
     id: "6",
     number: "06",
-    title: "Sustainable Growth",
-    description: "Growth must be financially sound, operationally robust, and capable of generating real economic value for all stakeholders across our ventures."
+    title: "Multi-Sector Innovation",
+    description: "We are not limited to one industry — continuously building, launching, and growing new businesses across emerging sectors."
   }
 ];
 

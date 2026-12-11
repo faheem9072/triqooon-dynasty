@@ -47,17 +47,17 @@ interface DynastyContextType {
 
 const DynastyContext = createContext<DynastyContextType | undefined>(undefined);
 
-const ADMIN_PASS_KEY = 'triaqooon_admin_auth';
-const SETTINGS_KEY = 'triaqooon_settings_v2';
-const FOUNDERS_KEY = 'triaqooon_founders_v2';
-const VENTURES_KEY = 'triaqooon_ventures_v2';
-const CATEGORIES_KEY = 'triaqooon_categories_v2';
-const INQUIRIES_KEY = 'triaqooon_inquiries_v2';
+const ADMIN_PASS_KEY = 'triqooon_admin_auth';
+const SETTINGS_KEY = 'triqooon_settings_v5';
+const FOUNDERS_KEY = 'triqooon_founders_v4';
+const VENTURES_KEY = 'triqooon_ventures_v4';
+const CATEGORIES_KEY = 'triqooon_categories_v4';
+const INQUIRIES_KEY = 'triqooon_inquiries_v4';
 
 export const DynastyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [settings, setSettings] = useState<SiteSettings>(() => {
     const saved = localStorage.getItem(SETTINGS_KEY);
-    return saved ? JSON.parse(saved) : INITIAL_SETTINGS;
+    return saved ? { ...INITIAL_SETTINGS, ...JSON.parse(saved) } : INITIAL_SETTINGS;
   });
 
   const [founders, setFounders] = useState<Founder[]>(() => {
@@ -107,8 +107,8 @@ export const DynastyProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   // Admin Auth
   const loginAdmin = (pass: string): boolean => {
-    // Default pass is "triaqoon" or "dynasty2026"
-    if (pass === 'dynasty2026' || pass === 'triaqoon') {
+    // Default pass is "triqooon" or "dynasty2026"
+    if (pass === 'dynasty2026' || pass === 'triqooon' || pass === 'triaqoon') {
       localStorage.setItem(ADMIN_PASS_KEY, 'authenticated');
       setIsAdminLoggedIn(true);
       return true;

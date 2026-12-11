@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Layers, Search, Filter, ArrowUpRight, Plus, Code2, Box, ShoppingBag, Cpu } from 'lucide-react';
+import { Layers, Search, ArrowUpRight, Plus, Code2, Sparkles, Monitor, Cpu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useDynasty } from '../context/DynastyContext';
 import { VentureStatus } from '../types';
@@ -38,23 +38,23 @@ export const VenturesPage: React.FC = () => {
           gradient: 'from-blue-600/30 via-indigo-600/20 to-purple-600/10',
           accent: 'text-cyan-400',
           border: 'border-cyan-500/30',
-          badgeText: 'Digital Architecture Platform',
+          badgeText: 'KORE • Digital Division',
         };
       case 'wooobey':
         return {
-          icon: Box,
+          icon: Sparkles,
           gradient: 'from-amber-600/30 via-orange-600/20 to-yellow-600/10',
           accent: 'text-amber-400',
           border: 'border-amber-500/30',
-          badgeText: 'Commercial Brand Engine',
+          badgeText: 'WOOOBEY • Kids Brand',
         };
       case 'trendooox':
         return {
-          icon: ShoppingBag,
+          icon: Monitor,
           gradient: 'from-purple-600/30 via-pink-600/20 to-rose-600/10',
           accent: 'text-rose-400',
           border: 'border-rose-500/30',
-          badgeText: 'Curated Consumer Gadgets',
+          badgeText: 'TRENDOOOX • Smart Displays',
         };
       default:
         return {
@@ -62,7 +62,7 @@ export const VenturesPage: React.FC = () => {
           gradient: 'from-zinc-700/30 via-zinc-800/20 to-zinc-900/10',
           accent: 'text-dynasty-gold',
           border: 'border-dynasty-gold/30',
-          badgeText: 'Dynasty Venture',
+          badgeText: 'Dynasty Division',
         };
     }
   };
@@ -81,11 +81,11 @@ export const VenturesPage: React.FC = () => {
           </div>
 
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-[#F5F5F7] mb-6">
-            OUR VENTURES & PRODUCTS
+            OUR BUSINESSES
           </h1>
 
           <p className="text-base sm:text-lg text-zinc-300 font-light max-w-2xl mx-auto leading-relaxed">
-            Independent commercial brands founded, nurtured, and operated under the {settings.brandName} umbrella.
+            {settings.businessesIntro}
           </p>
 
           <div className="mt-8 flex justify-center">
@@ -214,7 +214,7 @@ export const VenturesPage: React.FC = () => {
                   </Link>
 
                   <span className="text-[10px] font-mono text-zinc-500 uppercase">
-                    TRIAQOOON BRAND
+                    TRIQOOON BRAND
                   </span>
                 </div>
               </motion.div>

@@ -211,7 +211,7 @@ export const FoundersSection: React.FC = () => {
 
             <div className="mt-8 pt-4 border-t border-white/10 flex justify-between items-center text-xs text-zinc-500">
               <span className="font-mono text-[10px] uppercase tracking-widest">
-                TRIAQOOON DYNASTY • THREE FOUNDERS. ONE DYNASTY.
+                TRIQOOON DYNASTY • THREE FOUNDERS. ONE DYNASTY.
               </span>
               <button
                 onClick={() => setSelectedFounder(null)}

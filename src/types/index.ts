@@ -70,15 +70,24 @@ export interface SiteSettings {
   secondaryStatement: string;
   heroHeadline: string;
   heroSupportingText: string;
+  shortIntro: string;
+  aboutSummary: string;
   visionHeadline: string;
   visionMainStatement: string;
   missionStatement: string;
   philosophy: string;
+  valuesList: string[];
+  whyChooseUs: string[];
+  businessesIntro: string;
+  businessesOutro: string;
   foundersHeadline: string;
   foundersStatement: string;
   contactHeadline: string;
   contactCopy: string;
+  contactAddress: string;
+  contactPhone: string;
   contactEmail: string;
+  workingHours: string;
   socialLinks: {
     twitter?: string;
     linkedin?: string;

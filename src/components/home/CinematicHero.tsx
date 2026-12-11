@@ -120,7 +120,7 @@ export const CinematicHero: React.FC = () => {
   }, []);
 
   const scrollToNext = () => {
-    const nextSection = document.getElementById('founders-section');
+    const nextSection = document.getElementById('short-intro-section');
     if (nextSection) {
       nextSection.scrollIntoView({ behavior: 'smooth' });
     }
@@ -169,8 +169,8 @@ export const CinematicHero: React.FC = () => {
           className="inline-flex items-center space-x-3 px-4 py-2 rounded-full glass-card mb-8 shadow-2xl"
         >
           <Building2 className="w-3.5 h-3.5 text-dynasty-gold" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.35em] text-dynasty-gold-light font-medium">
-            TRIAQOOON DYNASTY • GLOBAL HEADQUARTERS
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-dynasty-gold-light font-medium">
+            {settings.primaryStatement}
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-dynasty-gold animate-ping" />
         </motion.div>
@@ -180,18 +180,27 @@ export const CinematicHero: React.FC = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.12] uppercase mb-8"
+          className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.12] uppercase mb-6"
         >
-          <span className="text-[#F5F5F7] block">We Don't Just Build Businesses.</span>
-          <span className="text-gold-gradient block mt-1">We Build A Dynasty.</span>
+          <span className="text-gold-gradient block">{settings.heroHeadline}</span>
         </motion.h1>
+
+        {/* Tagline Subhead */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display text-base sm:text-xl md:text-2xl text-[#F5F5F7] tracking-[0.18em] uppercase mb-6"
+        >
+          {settings.primaryStatement}
+        </motion.p>
 
         {/* Supporting Statement */}
         <motion.p
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-base sm:text-lg md:text-xl text-zinc-300 font-light max-w-3xl leading-relaxed mb-12 tracking-wide"
+          className="text-base sm:text-lg text-zinc-300 font-light max-w-3xl leading-relaxed mb-12 tracking-wide"
         >
           {settings.heroSupportingText}
         </motion.p>

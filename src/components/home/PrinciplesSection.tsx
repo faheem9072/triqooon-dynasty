@@ -59,7 +59,7 @@ export const PrinciplesSection: React.FC = () => {
               </div>
 
               <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-zinc-400">
-                <span>TRIAQOOON GOVERNANCE</span>
+                <span>TRIQOOON GOVERNANCE</span>
                 <span className="w-2 h-2 rounded-full bg-zinc-600 group-hover:bg-dynasty-gold transition-colors" />
               </div>
             </motion.div>

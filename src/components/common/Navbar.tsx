@@ -42,18 +42,18 @@ export const Navbar: React.FC = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* Brand Logo with 3 O's: TRIAQOOON */}
+            {/* Brand Logo: TRIQOOON */}
             <Link to="/" className="group flex items-center space-x-3.5 focus:outline-none">
               <div className="w-10 h-10 rounded-sm bg-dynasty-900/80 border border-dynasty-gold/30 flex items-center justify-center p-1.5 backdrop-blur-md transition-all duration-300 group-hover:border-dynasty-gold group-hover:shadow-[0_0_20px_rgba(197,168,128,0.3)]">
                 <img
                   src="/assets/favicon.svg"
-                  alt="Triaqooon Crest"
+                  alt="Triqooon Crest"
                   className="w-full h-full object-contain filter group-hover:brightness-110 transition-all"
                 />
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-bold text-base sm:text-lg tracking-[0.25em] text-[#F5F5F7] group-hover:text-gold-gradient transition-all">
-                  TRIAQOOON
+                  TRIQOOON
                 </span>
                 <span className="text-[9px] uppercase tracking-[0.4em] text-dynasty-gold/80 font-medium -mt-0.5">
                   DYNASTY

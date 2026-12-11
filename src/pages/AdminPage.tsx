@@ -97,10 +97,10 @@ export const AdminPage: React.FC = () => {
     e.preventDefault();
     const success = loginAdmin(passcode);
     if (!success) {
-      setLoginError('Invalid Passcode. (Hint: "dynasty2026" or "triaqoon")');
+      setLoginError('Invalid Passcode. (Hint: "dynasty2026" or "triqooon")');
     } else {
       setLoginError('');
-      showToast('Authenticated into TRIAQOON Executive Console.');
+      showToast('Authenticated into TRIQOOON Executive Console.');
     }
   };
 
@@ -115,7 +115,7 @@ export const AdminPage: React.FC = () => {
       shortDescription: '',
       fullDescription: '',
       services: ['Custom Business Platforms', 'Digital Execution Engine'],
-      previewImage: '/assets/images/triaqoon-citadel-aerial.jpg',
+      previewImage: '',
       websiteUrl: '',
       foundedYear: '2026',
       highlights: ['Scalable Model', 'Multi-Venture Synergy']
@@ -210,7 +210,7 @@ export const AdminPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `triaqoon-dynasty-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `triqooon-dynasty-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     showToast('Downloaded website backup JSON.');
   };
@@ -242,7 +242,7 @@ export const AdminPage: React.FC = () => {
               <Shield className="w-6 h-6" />
             </div>
             <h1 className="font-display font-bold text-2xl uppercase tracking-wider text-white">
-              TRIAQOOON EXECUTIVE
+              TRIQOOON EXECUTIVE
             </h1>
             <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-dynasty-gold">
               Dynasty Management Console
@@ -276,7 +276,7 @@ export const AdminPage: React.FC = () => {
                 />
               </div>
               <p className="text-[10px] text-zinc-500 font-mono mt-1">
-                Default keycode: <code className="text-dynasty-gold">dynasty2026</code> or <code className="text-dynasty-gold">triaqoon</code>
+                Default keycode: <code className="text-dynasty-gold">dynasty2026</code> or <code className="text-dynasty-gold">triqooon</code>
               </p>
             </div>
 
@@ -311,7 +311,7 @@ export const AdminPage: React.FC = () => {
               <span>Sovereign Executive Mode</span>
             </div>
             <h1 className="font-display font-bold text-2xl uppercase tracking-wider text-white mt-1">
-              TRIAQOOON DYNASTY MANAGEMENT CONSOLE
+              TRIQOOON DYNASTY MANAGEMENT CONSOLE
             </h1>
           </div>
 
@@ -664,7 +664,43 @@ export const AdminPage: React.FC = () => {
 
               <div className="sm:col-span-2">
                 <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
-                  Vision Statement (Billion-Dollar North Star)
+                  Home — Short Intro
+                </label>
+                <textarea
+                  rows={2}
+                  value={settingsDraft.shortIntro}
+                  onChange={(e) => setSettingsDraft({ ...settingsDraft, shortIntro: e.target.value })}
+                  className="w-full px-4 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
+                  About Us Summary
+                </label>
+                <textarea
+                  rows={2}
+                  value={settingsDraft.aboutSummary}
+                  onChange={(e) => setSettingsDraft({ ...settingsDraft, aboutSummary: e.target.value })}
+                  className="w-full px-4 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
+                  Our Mission
+                </label>
+                <textarea
+                  rows={2}
+                  value={settingsDraft.missionStatement}
+                  onChange={(e) => setSettingsDraft({ ...settingsDraft, missionStatement: e.target.value })}
+                  className="w-full px-4 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
+                  Our Vision
                 </label>
                 <textarea
                   rows={2}
@@ -674,14 +710,50 @@ export const AdminPage: React.FC = () => {
                 />
               </div>
 
+              <div className="sm:col-span-2">
+                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
+                  Registered Office Address
+                </label>
+                <input
+                  type="text"
+                  value={settingsDraft.contactAddress}
+                  onChange={(e) => setSettingsDraft({ ...settingsDraft, contactAddress: e.target.value })}
+                  className="w-full px-4 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
+                  Contact Phone
+                </label>
+                <input
+                  type="text"
+                  value={settingsDraft.contactPhone}
+                  onChange={(e) => setSettingsDraft({ ...settingsDraft, contactPhone: e.target.value })}
+                  className="w-full px-4 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
+                />
+              </div>
+
               <div>
                 <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
                   Official Contact Email
                 </label>
                 <input
-                  type="email"
+                  type="text"
                   value={settingsDraft.contactEmail}
                   onChange={(e) => setSettingsDraft({ ...settingsDraft, contactEmail: e.target.value })}
+                  className="w-full px-4 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
+                  Working Hours
+                </label>
+                <input
+                  type="text"
+                  value={settingsDraft.workingHours}
+                  onChange={(e) => setSettingsDraft({ ...settingsDraft, workingHours: e.target.value })}
                   className="w-full px-4 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
                 />
               </div>

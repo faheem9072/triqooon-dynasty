@@ -14,6 +14,8 @@ import { VenturesPage } from './pages/VenturesPage';
 import { VentureDetailPage } from './pages/VentureDetailPage';
 import { ApproachPage } from './pages/ApproachPage';
 import { AdminPage } from './pages/AdminPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsPage } from './pages/TermsPage';
 
 export const App: React.FC = () => {
   return (
@@ -32,6 +34,8 @@ export const App: React.FC = () => {
               <Route path="/ventures" element={<VenturesPage />} />
               <Route path="/ventures/:slug" element={<VentureDetailPage />} />
               <Route path="/approach" element={<ApproachPage />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/terms-and-conditions" element={<TermsPage />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

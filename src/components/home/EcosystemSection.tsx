@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Layers, Sparkles, Filter, ExternalLink, ChevronRight, Code2, ShoppingBag, Box, Terminal, Globe2, Cpu } from 'lucide-react';
+import { ArrowUpRight, Layers, Filter, ChevronRight, Code2, Sparkles, Monitor, Cpu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useDynasty } from '../../context/DynastyContext';
 import { VentureStatus } from '../../types';
@@ -24,7 +24,7 @@ export const EcosystemSection: React.FC = () => {
     }
   };
 
-  // Distinct product badges for each venture
+  // Distinct glassmorphic product icons & glow styling (no HQ photos)
   const getProductDesign = (slug: string) => {
     switch (slug) {
       case 'kore':
@@ -33,26 +33,23 @@ export const EcosystemSection: React.FC = () => {
           gradient: 'from-blue-600/30 via-indigo-600/20 to-purple-600/10',
           accent: 'text-cyan-400',
           border: 'border-cyan-500/30',
-          badgeText: 'Digital Architecture Platform',
-          metric: 'Enterprise High-Scale Systems',
+          badgeText: 'KORE • Digital Division',
         };
       case 'wooobey':
         return {
-          icon: Box,
+          icon: Sparkles,
           gradient: 'from-amber-600/30 via-orange-600/20 to-yellow-600/10',
           accent: 'text-amber-400',
           border: 'border-amber-500/30',
-          badgeText: 'Commercial Brand Engine',
-          metric: 'Proprietary Incubator Vector',
+          badgeText: 'WOOOBEY • Kids Brand',
         };
       case 'trendooox':
         return {
-          icon: ShoppingBag,
+          icon: Monitor,
           gradient: 'from-purple-600/30 via-pink-600/20 to-rose-600/10',
           accent: 'text-rose-400',
           border: 'border-rose-500/30',
-          badgeText: 'Curated Consumer Gadgets',
-          metric: 'Global High-Velocity Retail',
+          badgeText: 'TRENDOOOX • Smart Displays',
         };
       default:
         return {
@@ -60,8 +57,7 @@ export const EcosystemSection: React.FC = () => {
           gradient: 'from-zinc-700/30 via-zinc-800/20 to-zinc-900/10',
           accent: 'text-dynasty-gold',
           border: 'border-dynasty-gold/30',
-          badgeText: 'Dynasty Venture',
-          metric: 'Autonomous Product Unit',
+          badgeText: 'Dynasty Division',
         };
     }
   };
@@ -78,15 +74,15 @@ export const EcosystemSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass-card text-dynasty-gold-light text-[10px] font-mono uppercase tracking-[0.3em] mb-4">
             <Layers className="w-3.5 h-3.5 text-dynasty-gold" />
-            <span>Parent Enterprise Hierarchy</span>
+            <span>Separate Business Divisions</span>
           </div>
 
           <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl uppercase tracking-tight text-[#F5F5F7] mb-4">
-            ONE DYNASTY. MULTIPLE VENTURES.
+            OUR BUSINESSES
           </h2>
 
           <p className="text-sm sm:text-base text-zinc-300 font-light max-w-2xl mx-auto leading-relaxed">
-            {settings.brandName} acts as the overarching parent group and sovereign holding identity, providing collective governance, capital allocation, and strategic direction to our independent product brands.
+            {settings.businessesIntro}
           </p>
 
           {/* Visual Parent Entity Indicator Card */}
@@ -99,7 +95,7 @@ export const EcosystemSection: React.FC = () => {
                 {settings.brandName}
               </span>
               <span className="text-[9px] font-mono uppercase tracking-[0.2em] text-dynasty-gold block">
-                Parent Group & Holding Architecture
+                {settings.primaryStatement}
               </span>
             </div>
           </div>
@@ -109,7 +105,7 @@ export const EcosystemSection: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10 mb-10">
           <div className="flex items-center space-x-2 text-xs font-mono text-zinc-400">
             <Filter className="w-3.5 h-3.5 text-dynasty-gold" />
-            <span className="uppercase tracking-wider">Product Status Filter:</span>
+            <span className="uppercase tracking-wider">Division Status Filter:</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -130,7 +126,7 @@ export const EcosystemSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Ventures Grid: Sleek Glassmorphic Product Panels (No HQ Photos) */}
+        {/* Ventures Grid: Sleek Glassmorphic Product Panels */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredVentures.map((venture, idx) => {
             const design = getProductDesign(venture.slug);
@@ -150,27 +146,27 @@ export const EcosystemSection: React.FC = () => {
 
                 <div>
                   {/* Top Product Header */}
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                  <div className="flex items-center justify-between gap-2 mb-6 pb-4 border-b border-white/10">
                     <div className="flex items-center space-x-3">
-                      <div className={`w-12 h-12 rounded-xl glass-pill flex items-center justify-center ${design.accent} border ${design.border} shadow-lg`}>
+                      <div className={`w-12 h-12 rounded-xl glass-pill flex items-center justify-center flex-shrink-0 ${design.accent} border ${design.border} shadow-lg`}>
                         <Icon className="w-6 h-6" />
                       </div>
                       <div>
                         <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400 block">
-                          Product Unit
+                          Division 0{idx + 1}
                         </span>
-                        <h3 className="font-display font-extrabold text-2xl uppercase tracking-wider text-white group-hover:text-gold-gradient transition-all">
+                        <h3 className="font-display font-extrabold text-lg sm:text-xl uppercase tracking-wider text-white group-hover:text-gold-gradient transition-all">
                           {venture.name}
                         </h3>
                       </div>
                     </div>
 
-                    <span className={`text-[10px] uppercase font-mono px-3 py-1 rounded-full border tracking-wider font-semibold shadow-sm ${getStatusBadge(venture.status)}`}>
+                    <span className={`text-[10px] uppercase font-mono px-2.5 py-1 rounded-full border tracking-wider font-semibold shadow-sm whitespace-nowrap ${getStatusBadge(venture.status)}`}>
                       {venture.status}
                     </span>
                   </div>
 
-                  {/* Category Pill & Metrics Tag */}
+                  {/* Category Pill & Division Tag */}
                   <div className="flex flex-wrap gap-2 mb-4">
                     <span className="px-2.5 py-1 rounded-md glass-pill text-[11px] font-mono text-dynasty-gold-light">
                       {venture.category}
@@ -188,12 +184,12 @@ export const EcosystemSection: React.FC = () => {
                   {/* Confirmed Services & Scope */}
                   <div className="mb-6 p-4 rounded-lg bg-black/20 border border-white/5">
                     <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-zinc-400 block mb-2.5">
-                      Core Offerings & Deliverables:
+                      Key Offerings:
                     </span>
                     <ul className="space-y-2">
                       {venture.services.slice(0, 3).map((service, sIdx) => (
                         <li key={sIdx} className="text-xs text-zinc-300 flex items-center space-x-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-dynasty-gold" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-dynasty-gold flex-shrink-0" />
                           <span className="truncate">{service}</span>
                         </li>
                       ))}
@@ -207,12 +203,12 @@ export const EcosystemSection: React.FC = () => {
                     to={`/ventures/${venture.slug}`}
                     className="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-[0.18em] text-dynasty-gold-light hover:text-white transition-colors"
                   >
-                    <span>View Product Details</span>
+                    <span>Explore Division</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </Link>
 
                   <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-                    TRIAQOOON PRODUCT
+                    TRIQOOON
                   </span>
                 </div>
               </motion.div>
@@ -220,15 +216,20 @@ export const EcosystemSection: React.FC = () => {
           })}
         </div>
 
-        {/* View All Ventures Link */}
-        <div className="mt-16 text-center">
-          <Link
-            to="/ventures"
-            className="inline-flex items-center space-x-3 px-8 py-3.5 rounded-sm glass-card hover:border-dynasty-gold text-xs uppercase tracking-[0.2em] font-mono text-zinc-200 hover:text-white transition-all shadow-xl"
-          >
-            <span>View Full Dynasty Venture Matrix</span>
-            <ArrowUpRight className="w-4 h-4 text-dynasty-gold" />
-          </Link>
+        {/* Section Outro Note & View All Link */}
+        <div className="mt-14 text-center space-y-6">
+          <p className="text-sm text-zinc-400 font-light italic">
+            {settings.businessesOutro}
+          </p>
+          <div>
+            <Link
+              to="/ventures"
+              className="inline-flex items-center space-x-3 px-8 py-3.5 rounded-sm glass-card hover:border-dynasty-gold text-xs uppercase tracking-[0.2em] font-mono text-zinc-200 hover:text-white transition-all shadow-xl"
+            >
+              <span>View All Business Divisions</span>
+              <ArrowUpRight className="w-4 h-4 text-dynasty-gold" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
