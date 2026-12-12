@@ -103,16 +103,16 @@ export const AboutPage: React.FC = () => {
                 TRIQOOON DYNASTY GLOBAL HEADQUARTERS
               </h2>
               <p className="text-sm text-zinc-300 font-light leading-relaxed">
-                The TRIQOOON DYNASTY Headquarters estate represents the sovereign home and strategic base for the group. Designed as a neoclassical citadel, it stands as the central hub where founders Rahmatullah, Faheem, and Refnise govern group assets, incubate new brands, and direct global venture scaling.
+                The TRIQOOON DYNASTY Headquarters estate represents the corporate home and strategic base for the group. Serving as a centralized operations hub, it directs group assets, guides quality standards across every division, and oversees long-term growth.
               </p>
               <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
                 <div className="p-4 rounded-lg glass-pill">
-                  <span className="font-mono text-xl font-bold text-dynasty-gold-light block">3 Pillars</span>
-                  <span className="text-xs text-zinc-400 font-mono">Founding Equilibrium</span>
+                  <span className="font-mono text-xl font-bold text-dynasty-gold-light block">Multi-Sector</span>
+                  <span className="text-xs text-zinc-400 font-mono">Diverse Ventures</span>
                 </div>
                 <div className="p-4 rounded-lg glass-pill">
                   <span className="font-mono text-xl font-bold text-dynasty-gold-light block">Sovereign HQ</span>
-                  <span className="text-xs text-zinc-400 font-mono">Conglomerate Command</span>
+                  <span className="text-xs text-zinc-400 font-mono">Group Command</span>
                 </div>
               </div>
             </div>
@@ -153,7 +153,7 @@ export const AboutPage: React.FC = () => {
                 1. Central Governance
               </h3>
               <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-light">
-                The three founders provide overarching capital allocation, brand thesis validation, and operational governance across every current and upcoming initiative.
+                Central group governance ensures consistent quality standards, transparent business practices, and long-term capital discipline across every initiative.
               </p>
             </div>
 
@@ -183,13 +183,13 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Action Link to Founders */}
+        {/* Action Link to Businesses */}
         <div className="mt-16 text-center">
           <Link
-            to="/founders"
+            to="/ventures"
             className="inline-flex items-center space-x-2 px-8 py-4 bg-gradient-to-r from-dynasty-gold-light via-dynasty-gold to-dynasty-gold-dark text-dynasty-950 font-semibold text-xs uppercase tracking-[0.2em] rounded-sm hover:brightness-110 transition-all shadow-[0_0_25px_rgba(197,168,128,0.25)]"
           >
-            <span>Meet The Three Founders</span>
+            <span>Explore Our Businesses</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>

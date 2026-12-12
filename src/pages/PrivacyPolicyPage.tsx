@@ -49,7 +49,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             <div>
               <h2 className="font-display font-semibold text-lg text-white mb-2">3. Data Protection & Integrity</h2>
               <p>
-                Consistent with our group value of integrity in every deal, we maintain strict safeguards across all divisions to protect client and partner records from unauthorized access.
+                Consistent with our group value of integrity in every deal, we maintain strict safeguards across all divisions to protect client and customer records from unauthorized access.
               </p>
             </div>
 

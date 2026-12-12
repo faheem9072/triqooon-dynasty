@@ -109,12 +109,12 @@ export const VisionSection: React.FC = () => {
                     Architecture Blueprint
                   </span>
                   <h3 className="font-display font-bold text-lg uppercase tracking-wider text-white">
-                    Tri-Founder Core Ecosystem
+                    Multi-Venture Group Ecosystem
                   </h3>
                 </div>
                 <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full glass-pill text-[10px] font-mono text-zinc-300">
                   <span className="w-1.5 h-1.5 rounded-full bg-dynasty-gold animate-ping" />
-                  <span>3 Founders • Multi-Venture</span>
+                  <span>Multi-Venture Group</span>
                 </div>
               </div>
 
@@ -132,7 +132,7 @@ export const VisionSection: React.FC = () => {
                   <circle cx="200" cy="200" r="160" fill="none" stroke="rgba(255, 255, 255, 0.08)" stroke-dasharray="4 4" />
                   <circle cx="200" cy="200" r="110" fill="none" stroke="rgba(197, 168, 128, 0.2)" stroke-dasharray="6 6" />
 
-                  {/* Founder Lines */}
+                  {/* Core Value Pillars */}
                   <line x1="200" y1="50" x2="200" y2="200" stroke="#C5A880" stroke-width="1.5" stroke-opacity="0.8" />
                   <line x1="70" y1="290" x2="200" y2="200" stroke="#C5A880" stroke-width="1.5" stroke-opacity="0.8" />
                   <line x1="330" y1="290" x2="200" y2="200" stroke="#C5A880" stroke-width="1.5" stroke-opacity="0.8" />
@@ -148,25 +148,25 @@ export const VisionSection: React.FC = () => {
                   <text x="200" y="196" fill="#F5F5F7" font-family="'Cinzel', serif" font-size="8.5" font-weight="bold" text-anchor="middle" letter-spacing="1.5">TRIQOOON</text>
                   <text x="200" y="208" fill="#C5A880" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" font-weight="600" text-anchor="middle" letter-spacing="2">DYNASTY</text>
 
-                  {/* F1: Rahmatullah */}
+                  {/* Core Pillar 1: Trust */}
                   <g>
                     <circle cx="200" cy="50" r="18" fill="#141720" stroke="#C5A880" stroke-width="1.5" />
-                    <text x="200" y="53" fill="#E2D1B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" font-weight="bold" text-anchor="middle">RAHMATULLAH</text>
-                    <text x="200" y="26" fill="#8C7250" font-family="'JetBrains Mono', monospace" font-size="6" text-anchor="middle" letter-spacing="1">STRATEGY</text>
+                    <text x="200" y="53" fill="#E2D1B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" font-weight="bold" text-anchor="middle">TRUST</text>
+                    <text x="200" y="26" fill="#8C7250" font-family="'JetBrains Mono', monospace" font-size="6" text-anchor="middle" letter-spacing="1">INTEGRITY</text>
                   </g>
 
-                  {/* F2: Faheem */}
+                  {/* Core Pillar 2: Quality */}
                   <g>
                     <circle cx="70" cy="290" r="18" fill="#141720" stroke="#C5A880" stroke-width="1.5" />
-                    <text x="70" y="293" fill="#E2D1B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" font-weight="bold" text-anchor="middle">FAHEEM</text>
-                    <text x="70" y="322" fill="#8C7250" font-family="'JetBrains Mono', monospace" font-size="6" text-anchor="middle" letter-spacing="1">OPERATIONS</text>
+                    <text x="70" y="293" fill="#E2D1B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" font-weight="bold" text-anchor="middle">QUALITY</text>
+                    <text x="70" y="322" fill="#8C7250" font-family="'JetBrains Mono', monospace" font-size="6" text-anchor="middle" letter-spacing="1">EXCELLENCE</text>
                   </g>
 
-                  {/* F3: Refnise */}
+                  {/* Core Pillar 3: Support */}
                   <g>
                     <circle cx="330" cy="290" r="18" fill="#141720" stroke="#C5A880" stroke-width="1.5" />
-                    <text x="330" y="293" fill="#E2D1B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" font-weight="bold" text-anchor="middle">REFNISE</text>
-                    <text x="330" y="322" fill="#8C7250" font-family="'JetBrains Mono', monospace" font-size="6" text-anchor="middle" letter-spacing="1">INNOVATION</text>
+                    <text x="330" y="293" fill="#E2D1B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="7" font-weight="bold" text-anchor="middle">SUPPORT</text>
+                    <text x="330" y="322" fill="#8C7250" font-family="'JetBrains Mono', monospace" font-size="6" text-anchor="middle" letter-spacing="1">CUSTOMERS</text>
                   </g>
 
                   {/* Venture Nodes */}

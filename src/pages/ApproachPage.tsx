@@ -24,7 +24,7 @@ export const ApproachPage: React.FC = () => {
           </h1>
 
           <p className="text-base sm:text-xl text-zinc-300 font-light max-w-3xl mx-auto leading-relaxed">
-            How three founders systematically transform nascent market opportunities into enduring, institutional-grade commercial empires.
+            How our business group systematically transforms market opportunities into reliable, customer-focused ventures.
           </p>
         </div>
       </section>
@@ -67,7 +67,7 @@ export const ApproachPage: React.FC = () => {
                     {step.description}
                   </p>
                   <p className="text-xs text-zinc-400 font-light leading-relaxed">
-                    Each phase is gated by strict capital validation checks and tri-founder consensus, ensuring resources are deployed only when unit metrics demonstrate undeniable viability.
+                    Each phase is gated by strict quality checks and financial validation, ensuring resources are deployed only when unit metrics demonstrate real customer value.
                   </p>
                 </div>
 
@@ -95,7 +95,7 @@ export const ApproachPage: React.FC = () => {
             to="/contact"
             className="inline-flex items-center space-x-2 px-8 py-4 bg-dynasty-gold text-dynasty-950 font-semibold text-xs uppercase tracking-[0.2em] rounded-sm hover:brightness-110 shadow-lg"
           >
-            <span>Partner With Our Execution Engine</span>
+            <span>Explore Our Businesses</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

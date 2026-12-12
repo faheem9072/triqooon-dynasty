@@ -204,10 +204,10 @@ export const VentureDetailPage: React.FC = () => {
                 Backed by {settings.brandName}
               </h3>
               <p className="text-xs text-zinc-400 font-light leading-relaxed">
-                As a sovereign product unit under {settings.brandName}, {venture.name} operates with direct strategic support from founders Rahmatullah, Faheem, and Refnise.
+                As a dedicated division under {settings.brandName}, {venture.name} operates with unified quality standards, transparent business practices, and dedicated customer support.
               </p>
               <div className="pt-3 border-t border-white/10 text-[11px] font-mono text-zinc-400">
-                Governance: Tri-Founder Compact
+                Governance: Central Group Standards
               </div>
             </div>
 

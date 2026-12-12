@@ -2,32 +2,32 @@ import { SiteSettings, Founder, Venture, FutureCategory, Principle, ApproachStep
 
 export const INITIAL_SETTINGS: SiteSettings = {
   brandName: "TRIQOOON DYNASTY",
-  primaryStatement: "Three Partners. Many Ventures. One Vision.",
-  secondaryStatement: "Building Beyond Limits.",
+  primaryStatement: "Many Ventures. One Trusted Name.",
+  secondaryStatement: "Quality & Reliability Across Every Venture.",
   heroHeadline: "TRIQOOON DYNASTY",
-  heroSupportingText: "Triqooon Dynasty is a multi-business company founded by three entrepreneurs. We build, launch and grow businesses across different sectors, bringing quality products and services under one trusted name.",
-  shortIntro: "We believe strong businesses are built on trust, quality and teamwork. Each venture under Triqooon Dynasty is run with the same values: honesty, customer focus and long-term thinking.",
-  aboutSummary: "Triqooon Dynasty was founded by three partners who share one idea: to build many successful businesses together instead of just one. Combining our different skills and experience, we plan, start and manage ventures across multiple industries.",
+  heroSupportingText: "Triqooon Dynasty is a multi-business company offering web solutions, kids' products and smart display products. We bring quality and reliability to every venture under our name.",
+  shortIntro: "We believe strong businesses are built on trust, quality and customer focus. Every venture under Triqooon Dynasty follows the same values: honesty, quality and long-term thinking.",
+  aboutSummary: "Triqooon Dynasty is a business group that runs multiple ventures across different sectors. Each business under our name is managed with a clear focus on quality products, fair service and customer satisfaction.",
   visionHeadline: "THE AMBITION IS BIGGER THAN ONE BUSINESS.",
   visionMainStatement: "To grow into a respected business group with a diverse portfolio of ventures.",
   missionStatement: "To create reliable, customer-focused businesses that deliver real value.",
-  philosophy: "Think Big. Build Smart. Scale Beyond.",
+  philosophy: "Honesty. Quality. Long-Term Thinking.",
   valuesList: [
     "Integrity in every deal",
     "Quality in every product and service",
-    "Teamwork between partners",
+    "Customer satisfaction first",
     "Long-term growth over quick profit"
   ],
   whyChooseUs: [
-    "Three partners, shared responsibility",
+    "Quality-focused products and services",
     "Transparent business practices",
-    "Focus on quality and customer satisfaction",
-    "Strong support before and after sale"
+    "Dedicated customer support",
+    "Multiple ventures, one reliable name"
   ],
   businessesIntro: "Triqooon Dynasty operates through separate business divisions, each focused on its own market.",
   businessesOutro: "More ventures are planned as the group grows.",
-  foundersHeadline: "THREE MINDS. ONE AMBITION.",
-  foundersStatement: "Different perspectives. Shared ambition. One direction.",
+  foundersHeadline: "",
+  foundersStatement: "",
   contactHeadline: "CONTACT",
   contactCopy: "Triqooon Dynasty — Office & Working Hours",
   contactAddress: "Spinning Mill, Chelembra",
@@ -41,38 +41,7 @@ export const INITIAL_SETTINGS: SiteSettings = {
   }
 };
 
-export const INITIAL_FOUNDERS: Founder[] = [
-  {
-    id: "rahmatullah",
-    name: "RAHMATULLAH",
-    role: "Co-Founder • Strategic Vision (Placeholder)",
-    bio: "Placeholder for official biography. Focused on overarching group strategy, portfolio architecture, and long-term capital allocation across the Dynasty ventures.",
-    philosophy: "Calculated foresight turns ambitious visions into unshakeable realities.",
-    story: "As a co-founder of TRIQOOON DYNASTY, Rahmatullah contributes strategic governance and vision alignment. (This profile content can be fully edited via the Admin Console).",
-    image: "/assets/images/founder-placeholder.svg",
-    order: 1
-  },
-  {
-    id: "faheem",
-    name: "FAHEEM",
-    role: "Co-Founder • Operations & Scaling (Placeholder)",
-    bio: "Placeholder for official biography. Focused on execution dynamics, organizational infrastructure, operational excellence, and enterprise-wide scaling.",
-    philosophy: "Disciplined execution is the true separator between an idea and an enduring empire.",
-    story: "Driving operational cohesion across the group's distinct companies, Faheem structures scalable systems designed to withstand hypergrowth and market fluctuations.",
-    image: "/assets/images/founder-placeholder.svg",
-    order: 2
-  },
-  {
-    id: "refnise",
-    name: "REFNISE",
-    role: "Co-Founder • Innovation & Product (Placeholder)",
-    bio: "Placeholder for official biography. Focused on emerging tech ecosystems, venture incubation, consumer psychology, and disruptive product design.",
-    philosophy: "Innovation is not accidental; it is the deliberate pursuit of tomorrow's standards today.",
-    story: "Spearheading incubation vectors within the Dynasty ecosystem, Refnise focuses on product differentiation, market opportunity identification, and modern digital user experiences.",
-    image: "/assets/images/founder-placeholder.svg",
-    order: 3
-  }
-];
+export const INITIAL_FOUNDERS: Founder[] = [];
 
 export const INITIAL_VENTURES: Venture[] = [
   {
@@ -80,15 +49,15 @@ export const INITIAL_VENTURES: Venture[] = [
     slug: "kore",
     name: "Web Design & Development",
     tagline: "KORE • Modern Websites & Full Online Stores",
-    category: "Division 01 • Digital & Web",
+    category: "Division 01 • Web Solutions",
     status: "Active",
-    shortDescription: "We design and build modern, fast and mobile-friendly websites for businesses, shops and brands. From simple company websites to full online stores, we help businesses build a strong online presence.",
-    fullDescription: "Operating as our Web Design & Development division (KORE), we design and build modern, fast and mobile-friendly websites for businesses, shops and brands. From simple company websites to full online stores, we help businesses build a strong online presence.",
+    shortDescription: "We design and build modern, fast and mobile-friendly websites for businesses, shops and brands, from simple company websites to full online stores.",
+    fullDescription: "We design and build modern, fast and mobile-friendly websites for businesses, shops and brands, from simple company websites to full online stores.",
     services: [
       "Modern, Fast & Mobile-Friendly Websites",
-      "Simple Company & Corporate Websites",
+      "Simple Company & Business Websites",
       "Full Online Stores & E-Commerce Platforms",
-      "Strong Online Presence & Brand Web Systems"
+      "Reliable Web Presence for Shops & Brands"
     ],
     logoUrl: "",
     previewImage: "",
@@ -106,14 +75,14 @@ export const INITIAL_VENTURES: Venture[] = [
     slug: "wooobey",
     name: "Wooobey for Kids",
     tagline: "WOOOBEY • Fun, Safe & Quality Products for Children",
-    category: "Division 02 • Kids & Parenting",
+    category: "Division 02 • Kids' Products",
     status: "In Development",
-    shortDescription: "Wooobey is our kids' brand, created for children and their parents. We bring fun, safe and quality products for kids, designed to make childhood brighter and parenting easier.",
-    fullDescription: "Wooobey is our kids' brand, created for children and their parents. We bring fun, safe and quality products for kids, designed to make childhood brighter and parenting easier.",
+    shortDescription: "Wooobey is our kids' brand, created for children and their parents. We bring fun, safe and quality products designed to make childhood brighter and parenting easier.",
+    fullDescription: "Wooobey is our kids' brand, created for children and their parents. We bring fun, safe and quality products designed to make childhood brighter and parenting easier.",
     services: [
       "Fun & Engaging Products for Children",
-      "Safe, Tested & Quality Kids Essentials",
-      "Parent-Friendly Practical Solutions",
+      "Safe & Quality-Tested Kids' Essentials",
+      "Practical Solutions for Parents",
       "Childhood-Focused Brand Experience"
     ],
     logoUrl: "",
@@ -121,7 +90,7 @@ export const INITIAL_VENTURES: Venture[] = [
     websiteUrl: "",
     foundedYear: "2025",
     highlights: [
-      "Created for Children and Parents",
+      "Created for Children and Their Parents",
       "Safety & Quality First Standard",
       "Designed to Make Parenting Easier"
     ],
@@ -132,24 +101,24 @@ export const INITIAL_VENTURES: Venture[] = [
     slug: "trendooox",
     name: "Smart Display Products",
     tagline: "TRENDOOOX • Holographic LED Fans & Modern Displays",
-    category: "Division 03 • Display Technology",
+    category: "Division 03 • Smart Displays",
     status: "Coming Soon",
     shortDescription: "Wall-mounted holographic LED fans and modern display products, sold online to homes and businesses.",
-    fullDescription: "Our Smart Display Products division (TRENDOOOX) brings wall-mounted holographic LED fans and modern display products, sold online to homes and businesses.",
+    fullDescription: "Wall-mounted holographic LED fans and modern display products, sold online to homes and businesses.",
     services: [
       "Wall-Mounted Holographic LED Fans",
       "Modern Commercial & Home Display Products",
       "Direct Online Ordering & Delivery",
-      "Reliable Before & After Sale Support"
+      "Dedicated Customer Support"
     ],
     logoUrl: "",
     previewImage: "",
     websiteUrl: "",
     foundedYear: "2025",
     highlights: [
-      "Next-Gen Holographic LED Visuals",
+      "Modern Holographic LED Visuals",
       "Built for Both Homes & Businesses",
-      "Seamless Online Availability"
+      "Available Online"
     ],
     isFeatured: true
   }
@@ -160,55 +129,55 @@ export const INITIAL_APPROACH: ApproachStep[] = [
     step: "01",
     title: "DISCOVER",
     subtitle: "Identify Opportunities & Emerging Markets",
-    description: "We constantly scout for market asymmetries, consumer behavioral shifts, and neglected vertical opportunities where superior execution yields immense leverage.",
+    description: "We constantly evaluate customer needs, market shifts, and sectors where quality products and fair service create lasting value.",
     details: [
-      "Macro & micro economic trend scanning",
-      "Deep consumer friction analysis",
-      "Competitive vacuum mapping"
+      "Market demand research",
+      "Customer need analysis",
+      "Opportunity evaluation"
     ]
   },
   {
     step: "02",
     title: "CREATE",
     subtitle: "Develop Business Concepts & Strong Brands",
-    description: "Every venture is conceptualized as an independent brand with uncompromising design standards, resilient unit economics, and proprietary intellectual capital.",
+    description: "Every venture is built as an independent brand with high quality standards, clear positioning, and dependable unit economics.",
     details: [
-      "Brand identity & positioning engineering",
-      "Financial model stress testing",
-      "Prototyping & core value proposition validation"
+      "Brand identity & positioning",
+      "Product & service quality design",
+      "Core value validation"
     ]
   },
   {
     step: "03",
     title: "LAUNCH",
     subtitle: "Turn Ideas Into Real Businesses",
-    description: "We transition from theoretical blueprints to live market execution with precision go-to-market strategies, rapid customer acquisition, and swift operational cadence.",
+    description: "We transition from plans to live market delivery with reliable operations, accessible digital storefronts, and consistent customer service.",
     details: [
-      "High-impact launch orchestration",
-      "Tight feedback loop integration",
-      "Early product-market resonance testing"
+      "Structured launch execution",
+      "Customer feedback integration",
+      "Service reliability checks"
     ]
   },
   {
     step: "04",
     title: "SCALE",
-    subtitle: "Build Systems, Teams & Sustainable Growth",
-    description: "Growth without stability leads to collapse. We build institutional-grade operating systems, automated workflows, and exceptional talent frameworks.",
+    subtitle: "Build Systems & Sustainable Growth",
+    description: "We build dependable operating systems, streamlined workflows, and strong customer support frameworks to sustain healthy growth.",
     details: [
-      "Repeatable operational playbooks",
-      "Capital reinvestment protocols",
-      "Team leadership architecture"
+      "Repeatable operational systems",
+      "Quality assurance workflows",
+      "Dedicated customer support"
     ]
   },
   {
     step: "05",
     title: "EXPAND",
-    subtitle: "Enter New Markets & Widen the Dynasty Ecosystem",
-    description: "Successful ventures do not remain isolated; they cross-pollinate, expand internationally, and solidify TRIQOOON DYNASTY as a diversified conglomerate.",
+    subtitle: "Enter New Markets & Widen the Group Portfolio",
+    description: "Successful divisions establish a trusted foundation as TRIQOOON DYNASTY expands into new sectors and planned future ventures.",
     details: [
-      "Cross-venture strategic synergies",
-      "Geographic & vertical expansion",
-      "Long-term asset consolidation"
+      "Cross-division operational synergy",
+      "New sector expansion",
+      "Long-term brand growth"
     ]
   }
 ];
@@ -217,43 +186,43 @@ export const INITIAL_FUTURE_CATEGORIES: FutureCategory[] = [
   {
     id: "tech",
     name: "Technology & Electronics",
-    description: "Hardware intelligence, proprietary digital tools, and next-generation smart electronic accessories.",
-    focusAreas: ["Smart Consumer Tech", "SaaS Infrastructure", "Connected Hardware"],
+    description: "Hardware intelligence, digital tools, and modern smart display electronics.",
+    focusAreas: ["Smart Displays", "Digital Infrastructure", "Connected Hardware"],
     iconName: "Cpu"
   },
   {
     id: "ecommerce",
     name: "E-Commerce & Retail",
-    description: "High-velocity consumer retail platforms, specialized lifestyle brands, and global fulfillment networks.",
-    focusAreas: ["Direct-To-Consumer", "Omnichannel Retail", "Global Dropship Logistics"],
+    description: "Online storefronts, specialized consumer brands, and streamlined product delivery.",
+    focusAreas: ["Direct-To-Consumer", "Online Stores", "Retail Solutions"],
     iconName: "ShoppingBag"
   },
   {
     id: "digital-services",
     name: "Digital Services",
-    description: "B2B enterprise solutions, software development, creative digital engines, and performance consulting.",
-    focusAreas: ["Enterprise Software", "Creative Tech", "Growth Systems"],
+    description: "Modern, fast, and mobile-friendly web design and development for businesses and brands.",
+    focusAreas: ["Company Websites", "Online Stores", "Web Engineering"],
     iconName: "Globe"
   },
   {
     id: "consumer-brands",
     name: "Consumer Brands",
-    description: "Premium everyday products designed with modern aesthetics, durability, and brand loyalty.",
-    focusAreas: ["Lifestyle Essentials", "Kids & Family", "Modern Home Living"],
+    description: "Everyday products designed with safety, quality, and durability for families and homes.",
+    focusAreas: ["Kids & Family", "Lifestyle Essentials", "Modern Home Living"],
     iconName: "Sparkles"
   },
   {
     id: "innovation",
     name: "Innovation & Emerging Markets",
-    description: "Disruptive business frontiers in high-growth developing economies and new market paradigms.",
-    focusAreas: ["Smart Displays", "Clean Innovation", "Frontier Commercial Vectors"],
+    description: "Practical business ventures in growing consumer and commercial categories.",
+    focusAreas: ["Smart Displays", "Modern Retail", "Emerging Sectors"],
     iconName: "Zap"
   },
   {
     id: "strategic-opportunities",
-    name: "Strategic Opportunities",
-    description: "Opportunistic business acquisitions, strategic equity ventures, and high-yield asset creation.",
-    focusAreas: ["Venture Acquisitions", "Joint Ventures", "Asset Holding Structures"],
+    name: "Future Expansion Areas",
+    description: "Additional business divisions planned as the group grows steadily over time.",
+    focusAreas: ["New Ventures", "Brand Incubation", "Long-Term Growth"],
     iconName: "TrendingUp"
   }
 ];
@@ -263,7 +232,7 @@ export const INITIAL_PRINCIPLES: Principle[] = [
     id: "1",
     number: "01",
     title: "Integrity in Every Deal",
-    description: "Honesty and transparent business practices form the non-negotiable foundation of every partnership, transaction, and venture we run."
+    description: "Honesty and transparent business practices form the non-negotiable foundation of every transaction and venture we manage."
   },
   {
     id: "2",
@@ -274,26 +243,26 @@ export const INITIAL_PRINCIPLES: Principle[] = [
   {
     id: "3",
     number: "03",
-    title: "Teamwork Between Partners",
-    description: "Three entrepreneurs with shared responsibility — combining distinct skills and experience to plan, launch, and manage ventures together."
+    title: "Customer Satisfaction First",
+    description: "Every division under Triqooon Dynasty is managed with a clear focus on fair service, dependability, and real value for customers."
   },
   {
     id: "4",
     number: "04",
     title: "Long-Term Growth Over Quick Profit",
-    description: "We prioritize enduring trust, customer satisfaction, and sustainable growth rather than short-term wins."
+    description: "We prioritize enduring trust, consistent quality, and sustainable growth rather than short-term wins."
   },
   {
     id: "5",
     number: "05",
-    title: "Customer Focus & Support",
-    description: "Every business division is structured around real customer value, backed by strong support both before and after sale."
+    title: "Dedicated Customer Support",
+    description: "We stand behind every offering with responsive, transparent, and dependable customer support."
   },
   {
     id: "6",
     number: "06",
-    title: "Multi-Sector Innovation",
-    description: "We are not limited to one industry — continuously building, launching, and growing new businesses across emerging sectors."
+    title: "Multiple Ventures, One Reliable Name",
+    description: "Separate business divisions focused on their own markets, united by one consistent standard of trust and quality."
   }
 ];
 

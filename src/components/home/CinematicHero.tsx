@@ -57,7 +57,7 @@ export const CinematicHero: React.FC = () => {
         ctx.stroke();
       }
 
-      // Three beams: Rahmatullah, Faheem, Refnise
+      // Three beams representing our 3 core divisions converging into Triqooon Dynasty
       const origins = [
         { x: width * 0.18, y: height * 0.15 },
         { x: width * 0.5, y: height * 0.05 },
@@ -229,24 +229,24 @@ export const CinematicHero: React.FC = () => {
           </Link>
         </motion.div>
 
-        {/* Three Founders Glass Strip */}
+        {/* Three Core Divisions Glass Strip */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, delay: 0.9 }}
-          className="mt-16 pt-8 w-full max-w-2xl grid grid-cols-3 gap-4 text-center"
+          className="mt-16 pt-8 w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-4 text-center"
         >
           <div className="glass-card p-4 rounded-sm">
-            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Founder I</span>
-            <span className="text-xs uppercase font-display tracking-[0.2em] text-white font-semibold mt-1 block">RAHMATULLAH</span>
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Division I</span>
+            <span className="text-xs uppercase font-display tracking-[0.15em] text-white font-semibold mt-1 block">Web Solutions</span>
           </div>
           <div className="glass-card p-4 rounded-sm">
-            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Founder II</span>
-            <span className="text-xs uppercase font-display tracking-[0.2em] text-white font-semibold mt-1 block">FAHEEM</span>
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Division II</span>
+            <span className="text-xs uppercase font-display tracking-[0.15em] text-white font-semibold mt-1 block">Wooobey for Kids</span>
           </div>
           <div className="glass-card p-4 rounded-sm">
-            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Founder III</span>
-            <span className="text-xs uppercase font-display tracking-[0.2em] text-white font-semibold mt-1 block">REFNISE</span>
+            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Division III</span>
+            <span className="text-xs uppercase font-display tracking-[0.15em] text-white font-semibold mt-1 block">Smart Displays</span>
           </div>
         </motion.div>
       </motion.div>

@@ -22,12 +22,11 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { useDynasty } from '../context/DynastyContext';
-import { Venture, Founder, FutureCategory, VentureStatus } from '../types';
+import { Venture, FutureCategory, VentureStatus } from '../types';
 
 export const AdminPage: React.FC = () => {
   const {
     settings,
-    founders,
     ventures,
     futureCategories,
     inquiries,
@@ -35,7 +34,6 @@ export const AdminPage: React.FC = () => {
     loginAdmin,
     logoutAdmin,
     updateSettings,
-    updateFounder,
     addVenture,
     updateVenture,
     deleteVenture,
@@ -52,8 +50,8 @@ export const AdminPage: React.FC = () => {
   const [passcode, setPasscode] = useState('');
   const [loginError, setLoginError] = useState('');
 
-  // Active admin tab: 'ventures' | 'founders' | 'categories' | 'site-text' | 'inquiries' | 'backup'
-  const [activeTab, setActiveTab] = useState<'ventures' | 'founders' | 'categories' | 'site-text' | 'inquiries' | 'backup'>('ventures');
+  // Active admin tab: 'ventures' | 'categories' | 'site-text' | 'inquiries' | 'backup'
+  const [activeTab, setActiveTab] = useState<'ventures' | 'categories' | 'site-text' | 'inquiries' | 'backup'>('ventures');
 
   // Notification toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -78,9 +76,6 @@ export const AdminPage: React.FC = () => {
     foundedYear: '2026',
     highlights: ['']
   });
-
-  // Founder edit state
-  const [editingFounder, setEditingFounder] = useState<Founder | null>(null);
 
   // New Category state
   const [newCatName, setNewCatName] = useState('');
@@ -168,15 +163,6 @@ export const AdminPage: React.FC = () => {
     setIsVentureModalOpen(false);
   };
 
-  // Save Founder
-  const handleSaveFounder = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingFounder) return;
-    updateFounder(editingFounder.id, editingFounder);
-    setEditingFounder(null);
-    showToast(`Updated founder dossier for ${editingFounder.name}.`);
-  };
-
   // Save Settings
   const handleSaveSettings = (e: React.FormEvent) => {
     e.preventDefault();
@@ -248,7 +234,7 @@ export const AdminPage: React.FC = () => {
               Dynasty Management Console
             </span>
             <p className="text-xs text-zinc-400 font-light mt-2">
-              Authorized founder & governance access only.
+              Authorized executive governance access only.
             </p>
           </div>
 
@@ -337,8 +323,7 @@ export const AdminPage: React.FC = () => {
         {/* Console Navigation Tabs */}
         <div className="flex flex-wrap items-center gap-2 mt-6 pt-4 border-t border-zinc-800/80">
           {[
-            { id: 'ventures', label: `Ventures (${ventures.length})`, icon: Layers },
-            { id: 'founders', label: `Founders (${founders.length})`, icon: Users },
+            { id: 'ventures', label: `Divisions (${ventures.length})`, icon: Layers },
             { id: 'categories', label: `Industry Sectors (${futureCategories.length})`, icon: Plus },
             { id: 'site-text', label: 'Brand Copy & Statements', icon: SettingsIcon },
             { id: 'inquiries', label: `Transmissions (${inquiries.length})`, icon: Inbox },
@@ -446,61 +431,6 @@ export const AdminPage: React.FC = () => {
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ================= FOUNDERS TAB ================= */}
-        {activeTab === 'founders' && (
-          <div className="space-y-8">
-            <div>
-              <h2 className="font-display font-bold text-xl uppercase text-white">
-                Founders Profile Management
-              </h2>
-              <p className="text-xs text-zinc-400 font-light">
-                Update biographies, roles, individual stories, and philosophies for Rahmatullah, Faheem, and Refnise.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {founders.map((f, idx) => (
-                <div
-                  key={f.id}
-                  className="p-6 rounded-sm bg-dynasty-900 border border-zinc-800 flex flex-col justify-between"
-                >
-                  <div>
-                    <span className="text-xs font-mono uppercase text-dynasty-gold block mb-1">
-                      Pillar 0{idx + 1}
-                    </span>
-                    <h3 className="font-display font-bold text-2xl uppercase text-white mb-1">
-                      {f.name}
-                    </h3>
-                    <p className="text-xs font-mono text-zinc-400 mb-4">
-                      {f.role}
-                    </p>
-
-                    <div className="space-y-3 mb-6">
-                      <div>
-                        <span className="text-[10px] uppercase font-mono text-zinc-500 block">Bio Placeholder:</span>
-                        <p className="text-xs text-zinc-300 font-light line-clamp-3">{f.bio}</p>
-                      </div>
-
-                      <div className="p-3 bg-dynasty-950 border border-zinc-800 rounded-sm">
-                        <span className="text-[10px] uppercase font-mono text-dynasty-gold block">Philosophy:</span>
-                        <p className="text-xs italic text-zinc-300 font-serif">"{f.philosophy}"</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => setEditingFounder({ ...f })}
-                    className="w-full py-2 bg-zinc-800 hover:bg-zinc-700 text-xs font-mono uppercase text-zinc-200 rounded-sm flex items-center justify-center space-x-1.5"
-                  >
-                    <Edit2 className="w-3.5 h-3.5" />
-                    <span>Edit Founder Details</span>
-                  </button>
                 </div>
               ))}
             </div>
@@ -807,7 +737,7 @@ export const AdminPage: React.FC = () => {
                 Executive Inquiries & Proposals
               </h2>
               <p className="text-xs text-zinc-400 font-light">
-                Transmissions dispatched by potential partners and collaborators through the website.
+                Inquiries and correspondence logged through the website.
               </p>
             </div>
 
@@ -914,7 +844,7 @@ export const AdminPage: React.FC = () => {
             <div className="p-6 bg-dynasty-900 border border-zinc-800 rounded-sm space-y-4">
               <h3 className="text-sm font-semibold text-white">Export Website Configuration</h3>
               <p className="text-xs text-zinc-400">
-                Downloads a complete JSON snapshot containing all ventures, founders, inquiries, and settings.
+                Downloads a complete JSON snapshot containing all ventures, categories, and settings.
               </p>
               <button
                 onClick={handleExport}
@@ -949,7 +879,7 @@ export const AdminPage: React.FC = () => {
             <div className="p-6 bg-red-950/30 border border-red-900/60 rounded-sm space-y-3">
               <h3 className="text-sm font-semibold text-red-300">Factory Reset</h3>
               <p className="text-xs text-red-400/80">
-                Resets all ventures, founders, inquiries, and text back to the default initial data.
+                Resets all ventures, categories, and text back to the default initial data.
               </p>
               <button
                 onClick={() => {
@@ -1130,120 +1060,6 @@ export const AdminPage: React.FC = () => {
                   className="px-6 py-2 bg-dynasty-gold text-dynasty-950 font-bold text-xs font-mono uppercase rounded-sm hover:brightness-110"
                 >
                   Save Venture
-                </button>
-              </div>
-            </form>
-          </motion.div>
-        </div>
-      )}
-
-      {/* ================= FOUNDER EDIT MODAL ================= */}
-      {editingFounder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-xl bg-dynasty-900 border border-dynasty-gold/40 rounded-sm p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl"
-          >
-            <div className="flex justify-between items-center mb-6 pb-4 border-b border-zinc-800">
-              <h3 className="font-display font-bold text-xl uppercase text-white">
-                Edit Founder: {editingFounder.name}
-              </h3>
-              <button
-                onClick={() => setEditingFounder(null)}
-                className="text-zinc-500 hover:text-white p-1"
-              >
-                ✕
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveFounder} className="space-y-4">
-              <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
-                  Founder Name
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={editingFounder.name}
-                  onChange={(e) => setEditingFounder({ ...editingFounder, name: e.target.value })}
-                  className="w-full px-3 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
-                  Executive Role (Placeholder)
-                </label>
-                <input
-                  type="text"
-                  value={editingFounder.role}
-                  onChange={(e) => setEditingFounder({ ...editingFounder, role: e.target.value })}
-                  className="w-full px-3 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
-                  Biography (Placeholder)
-                </label>
-                <textarea
-                  rows={3}
-                  value={editingFounder.bio}
-                  onChange={(e) => setEditingFounder({ ...editingFounder, bio: e.target.value })}
-                  className="w-full px-3 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
-                  Core Philosophy
-                </label>
-                <textarea
-                  rows={2}
-                  value={editingFounder.philosophy}
-                  onChange={(e) => setEditingFounder({ ...editingFounder, philosophy: e.target.value })}
-                  className="w-full px-3 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
-                  Individual Narrative & Long-Term Story
-                </label>
-                <textarea
-                  rows={3}
-                  value={editingFounder.story}
-                  onChange={(e) => setEditingFounder({ ...editingFounder, story: e.target.value })}
-                  className="w-full px-3 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-mono uppercase text-zinc-400 mb-1">
-                  Portrait Image URL
-                </label>
-                <input
-                  type="text"
-                  value={editingFounder.image}
-                  onChange={(e) => setEditingFounder({ ...editingFounder, image: e.target.value })}
-                  className="w-full px-3 py-2 bg-dynasty-950 border border-zinc-800 rounded-sm text-xs text-white"
-                />
-              </div>
-
-              <div className="pt-4 border-t border-zinc-800 flex justify-end space-x-3">
-                <button
-                  type="button"
-                  onClick={() => setEditingFounder(null)}
-                  className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-mono uppercase rounded-sm"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-6 py-2 bg-dynasty-gold text-dynasty-950 font-bold text-xs font-mono uppercase rounded-sm hover:brightness-110"
-                >
-                  Save Dossier
                 </button>
               </div>
             </form>

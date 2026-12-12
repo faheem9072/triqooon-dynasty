@@ -1,7 +1,6 @@
 import React from 'react';
 import { CinematicHero } from '../components/home/CinematicHero';
 import { ShortIntroSection } from '../components/home/ShortIntroSection';
-import { FoundersSection } from '../components/founders/FoundersSection';
 import { VisionSection } from '../components/home/VisionSection';
 import { EcosystemSection } from '../components/home/EcosystemSection';
 import { ApproachSection } from '../components/home/ApproachSection';
@@ -15,7 +14,6 @@ export const HomePage: React.FC = () => {
       <CinematicHero />
       <ShortIntroSection />
       <EcosystemSection />
-      <FoundersSection />
       <VisionSection />
       <ApproachSection />
       <FutureVenturesSection />

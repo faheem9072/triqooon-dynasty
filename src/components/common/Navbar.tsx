@@ -21,13 +21,11 @@ export const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Clean navigation without contact
   const navLinks = [
     { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
-    { label: 'Founders', path: '/founders' },
     { label: 'Vision', path: '/vision' },
-    { label: 'Ventures', path: '/ventures' },
+    { label: 'Businesses', path: '/ventures' },
     { label: 'Approach', path: '/approach' },
   ];
 

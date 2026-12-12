@@ -8,7 +8,6 @@ import { ScrollToTop } from './components/common/ScrollToTop';
 
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
-import { FoundersPage } from './pages/FoundersPage';
 import { VisionPage } from './pages/VisionPage';
 import { VenturesPage } from './pages/VenturesPage';
 import { VentureDetailPage } from './pages/VentureDetailPage';
@@ -29,7 +28,6 @@ export const App: React.FC = () => {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
-              <Route path="/founders" element={<FoundersPage />} />
               <Route path="/vision" element={<VisionPage />} />
               <Route path="/ventures" element={<VenturesPage />} />
               <Route path="/ventures/:slug" element={<VentureDetailPage />} />

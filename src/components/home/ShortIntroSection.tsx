@@ -46,7 +46,7 @@ export const ShortIntroSection: React.FC = () => {
                 About Us
               </span>
               <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-wider text-white mb-4">
-                Three Partners. Shared Ambition.
+                Multiple Ventures. One Reliable Standard.
               </h2>
               <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed mb-6">
                 {settings.aboutSummary}
