@@ -5,7 +5,7 @@ export const INITIAL_SETTINGS: SiteSettings = {
   primaryStatement: "Many Ventures. One Trusted Name.",
   secondaryStatement: "Quality & Reliability Across Every Venture.",
   heroHeadline: "TRIQOOON DYNASTY",
-  heroSupportingText: "Triqooon Dynasty is a multi-business company offering web solutions, kids' products and smart display products. We bring quality and reliability to every venture under our name.",
+  heroSupportingText: "Triqooon Dynasty is a multi-business company offering web solutions, educational toys, electronics and smart display products. We bring quality and reliability to every venture under our name.",
   shortIntro: "We believe strong businesses are built on trust, quality and customer focus. Every venture under Triqooon Dynasty follows the same values: honesty, quality and long-term thinking.",
   aboutSummary: "Triqooon Dynasty is a business group that runs multiple ventures across different sectors. Each business under our name is managed with a clear focus on quality products, fair service and customer satisfaction.",
   visionHeadline: "THE AMBITION IS BIGGER THAN ONE BUSINESS.",
@@ -74,25 +74,25 @@ export const INITIAL_VENTURES: Venture[] = [
     id: "wooobey",
     slug: "wooobey",
     name: "Wooobey for Kids",
-    tagline: "WOOOBEY • Fun, Safe & Quality Products for Children",
-    category: "Division 02 • Kids' Products",
-    status: "In Development",
-    shortDescription: "Wooobey is our kids' brand, created for children and their parents. We bring fun, safe and quality products designed to make childhood brighter and parenting easier.",
-    fullDescription: "Wooobey is our kids' brand, created for children and their parents. We bring fun, safe and quality products designed to make childhood brighter and parenting easier.",
+    tagline: "WOOOBEY • Educational Toys for Children",
+    category: "Division 02 • Educational Toys",
+    status: "Coming Soon",
+    shortDescription: "Wooobey is our kids' educational toys brand, created for children and their parents. We bring fun, safe and quality educational toys designed to inspire learning, make childhood brighter and parenting easier.",
+    fullDescription: "Wooobey is our kids' educational toys brand, created for children and their parents. We bring fun, safe and quality educational toys designed to inspire learning, make childhood brighter and parenting easier.",
     services: [
-      "Fun & Engaging Products for Children",
-      "Safe & Quality-Tested Kids' Essentials",
-      "Practical Solutions for Parents",
-      "Childhood-Focused Brand Experience"
+      "Fun & Engaging Educational Toys",
+      "Safe & Quality-Tested Learning Essentials",
+      "Creative Play & Early Skill Development",
+      "Practical Toys Designed for Kids & Parents"
     ],
     logoUrl: "",
     previewImage: "",
     websiteUrl: "",
     foundedYear: "2025",
     highlights: [
-      "Created for Children and Their Parents",
+      "Educational Toys for Learning & Play",
       "Safety & Quality First Standard",
-      "Designed to Make Parenting Easier"
+      "Coming Soon Under Triqooon Dynasty"
     ],
     isFeatured: true
   },
@@ -119,6 +119,32 @@ export const INITIAL_VENTURES: Venture[] = [
       "Modern Holographic LED Visuals",
       "Built for Both Homes & Businesses",
       "Available Online"
+    ],
+    isFeatured: true
+  },
+  {
+    id: "findo",
+    slug: "findo",
+    name: "Findo",
+    tagline: "FINDO • Electronics & Modern Tech Store (getfindo.com)",
+    category: "Division 04 • Electronics",
+    status: "In Development",
+    shortDescription: "Our ongoing electronics venture offering quality electronic products and modern everyday tech essentials online at getfindo.com.",
+    fullDescription: "Findo is our ongoing electronics division dedicated to offering reliable electronic products and practical tech essentials online through getfindo.com.",
+    services: [
+      "Electronics & Everyday Tech Products",
+      "Online Storefront at getfindo.com",
+      "Quality-Checked Hardware & Accessories",
+      "Dedicated Before & After Sale Support"
+    ],
+    logoUrl: "",
+    previewImage: "",
+    websiteUrl: "https://getfindo.com",
+    foundedYear: "2026",
+    highlights: [
+      "Ongoing Electronics Venture",
+      "Available Online at getfindo.com",
+      "Quality & Reliability Standard"
     ],
     isFeatured: true
   }

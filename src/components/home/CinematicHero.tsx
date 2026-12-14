@@ -229,25 +229,34 @@ export const CinematicHero: React.FC = () => {
           </Link>
         </motion.div>
 
-        {/* Three Core Divisions Glass Strip */}
+        {/* Core Divisions Glass Strip */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, delay: 0.9 }}
-          className="mt-16 pt-8 w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-4 text-center"
+          className="mt-16 pt-8 w-full max-w-4xl grid grid-cols-2 lg:grid-cols-4 gap-4 text-center"
         >
           <div className="glass-card p-4 rounded-sm">
-            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Division I</span>
-            <span className="text-xs uppercase font-display tracking-[0.15em] text-white font-semibold mt-1 block">Web Solutions</span>
+            <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-zinc-400 block">Division I</span>
+            <span className="text-xs uppercase font-display tracking-[0.14em] text-white font-semibold mt-1 block">Web Solutions</span>
           </div>
           <div className="glass-card p-4 rounded-sm">
-            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Division II</span>
-            <span className="text-xs uppercase font-display tracking-[0.15em] text-white font-semibold mt-1 block">Wooobey for Kids</span>
+            <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-zinc-400 block">Division II</span>
+            <span className="text-xs uppercase font-display tracking-[0.14em] text-white font-semibold mt-1 block">Wooobey Toys</span>
           </div>
           <div className="glass-card p-4 rounded-sm">
-            <span className="text-[10px] uppercase font-mono tracking-[0.28em] text-zinc-400 block">Division III</span>
-            <span className="text-xs uppercase font-display tracking-[0.15em] text-white font-semibold mt-1 block">Smart Displays</span>
+            <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-zinc-400 block">Division III</span>
+            <span className="text-xs uppercase font-display tracking-[0.14em] text-white font-semibold mt-1 block">Smart Displays</span>
           </div>
+          <a
+            href="https://getfindo.com"
+            target="_blank"
+            rel="noreferrer"
+            className="glass-card glass-card-hover p-4 rounded-sm block"
+          >
+            <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-dynasty-gold block">Ongoing • Electronics</span>
+            <span className="text-xs uppercase font-display tracking-[0.14em] text-white font-semibold mt-1 block">Findo (getfindo.com)</span>
+          </a>
         </motion.div>
       </motion.div>
 

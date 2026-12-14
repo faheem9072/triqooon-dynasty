@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, Shield, Code2, Sparkles, Monitor, Cpu, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Shield, Code2, Sparkles, Monitor, Cpu, Zap, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { useDynasty } from '../context/DynastyContext';
 import { VentureStatus } from '../types';
 
@@ -53,7 +53,7 @@ export const VentureDetailPage: React.FC = () => {
           gradient: 'from-amber-600/30 via-orange-600/20 to-yellow-600/10',
           accent: 'text-amber-400',
           border: 'border-amber-500/30',
-          badgeText: 'WOOOBEY • Kids Brand',
+          badgeText: 'WOOOBEY • Educational Toys',
         };
       case 'trendooox':
         return {
@@ -62,6 +62,14 @@ export const VentureDetailPage: React.FC = () => {
           accent: 'text-rose-400',
           border: 'border-rose-500/30',
           badgeText: 'TRENDOOOX • Smart Displays',
+        };
+      case 'findo':
+        return {
+          icon: Zap,
+          gradient: 'from-emerald-600/30 via-teal-600/20 to-cyan-600/10',
+          accent: 'text-emerald-400',
+          border: 'border-emerald-500/30',
+          badgeText: 'FINDO • Electronics',
         };
       default:
         return {
@@ -125,6 +133,20 @@ export const VentureDetailPage: React.FC = () => {
           <p className="text-lg sm:text-xl text-dynasty-gold-light font-light max-w-3xl leading-relaxed">
             {venture.tagline}
           </p>
+
+          {venture.websiteUrl && (
+            <div className="mt-8">
+              <a
+                href={venture.websiteUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-dynasty-gold-light via-dynasty-gold to-dynasty-gold-dark text-dynasty-950 font-semibold text-xs font-mono uppercase tracking-wider rounded-sm hover:brightness-110 transition-all shadow-lg"
+              >
+                <span>Visit {venture.websiteUrl.replace(/^https?:\/\//, '')}</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          )}
         </div>
       </section>
 

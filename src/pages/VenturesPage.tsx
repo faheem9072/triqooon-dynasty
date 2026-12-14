@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Layers, Search, ArrowUpRight, Plus, Code2, Sparkles, Monitor, Cpu } from 'lucide-react';
+import { Layers, Search, ArrowUpRight, Plus, Code2, Sparkles, Monitor, Cpu, Zap, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useDynasty } from '../context/DynastyContext';
 import { VentureStatus } from '../types';
@@ -46,7 +46,7 @@ export const VenturesPage: React.FC = () => {
           gradient: 'from-amber-600/30 via-orange-600/20 to-yellow-600/10',
           accent: 'text-amber-400',
           border: 'border-amber-500/30',
-          badgeText: 'WOOOBEY • Kids Brand',
+          badgeText: 'WOOOBEY • Educational Toys',
         };
       case 'trendooox':
         return {
@@ -55,6 +55,14 @@ export const VenturesPage: React.FC = () => {
           accent: 'text-rose-400',
           border: 'border-rose-500/30',
           badgeText: 'TRENDOOOX • Smart Displays',
+        };
+      case 'findo':
+        return {
+          icon: Zap,
+          gradient: 'from-emerald-600/30 via-teal-600/20 to-cyan-600/10',
+          accent: 'text-emerald-400',
+          border: 'border-emerald-500/30',
+          badgeText: 'FINDO • Electronics',
         };
       default:
         return {
@@ -136,7 +144,7 @@ export const VenturesPage: React.FC = () => {
         </div>
 
         {/* Ventures Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredVentures.map((venture, idx) => {
             const design = getProductDesign(venture.slug);
             const Icon = design.icon;
@@ -204,7 +212,7 @@ export const VenturesPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
                   <Link
                     to={`/ventures/${venture.slug}`}
                     className="inline-flex items-center space-x-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-dynasty-gold-light hover:text-white transition-colors"
@@ -213,9 +221,21 @@ export const VenturesPage: React.FC = () => {
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
 
-                  <span className="text-[10px] font-mono text-zinc-500 uppercase">
-                    TRIQOOON BRAND
-                  </span>
+                  {venture.websiteUrl ? (
+                    <a
+                      href={venture.websiteUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center space-x-1.5 text-[11px] font-mono text-emerald-400 hover:text-emerald-300 transition-colors"
+                    >
+                      <span>{venture.websiteUrl.replace(/^https?:\/\//, '')}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <span className="text-[10px] font-mono text-zinc-500 uppercase">
+                      TRIQOOON BRAND
+                    </span>
+                  )}
                 </div>
               </motion.div>
             );
