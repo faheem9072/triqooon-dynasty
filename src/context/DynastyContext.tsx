@@ -50,7 +50,7 @@ const DynastyContext = createContext<DynastyContextType | undefined>(undefined);
 const ADMIN_PASS_KEY = 'triqooon_admin_auth';
 const SETTINGS_KEY = 'triqooon_settings_v7';
 const FOUNDERS_KEY = 'triqooon_founders_v5';
-const VENTURES_KEY = 'triqooon_ventures_v6';
+const VENTURES_KEY = 'triqooon_ventures_v7';
 const CATEGORIES_KEY = 'triqooon_categories_v5';
 const INQUIRIES_KEY = 'triqooon_inquiries_v5';
 

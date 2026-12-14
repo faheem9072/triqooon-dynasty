@@ -249,13 +249,13 @@ export const CinematicHero: React.FC = () => {
             <span className="text-xs uppercase font-display tracking-[0.14em] text-white font-semibold mt-1 block">Smart Displays</span>
           </div>
           <a
-            href="https://getfindo.com"
+            href="https://getfindo.in"
             target="_blank"
             rel="noreferrer"
             className="glass-card glass-card-hover p-4 rounded-sm block"
           >
             <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-dynasty-gold block">Ongoing • Electronics</span>
-            <span className="text-xs uppercase font-display tracking-[0.14em] text-white font-semibold mt-1 block">Findo (getfindo.com)</span>
+            <span className="text-xs uppercase font-display tracking-[0.14em] text-white font-semibold mt-1 block">Findo (getfindo.in)</span>
           </a>
         </motion.div>
       </motion.div>

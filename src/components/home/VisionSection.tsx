@@ -140,6 +140,7 @@ export const VisionSection: React.FC = () => {
                   {/* Venture Orbital Branches */}
                   <line x1="200" y1="200" x2="90" y2="120" stroke="#998055" stroke-width="1.2" stroke-opacity="0.6" stroke-dasharray="3 3" />
                   <line x1="200" y1="200" x2="310" y2="120" stroke="#998055" stroke-width="1.2" stroke-opacity="0.6" stroke-dasharray="3 3" />
+                  <line x1="200" y1="200" x2="200" y2="340" stroke="#998055" stroke-width="1.2" stroke-opacity="0.6" stroke-dasharray="3 3" />
                   <line x1="200" y1="200" x2="145" y2="335" stroke="#998055" stroke-width="1.2" stroke-opacity="0.6" stroke-dasharray="3 3" />
                   <line x1="200" y1="200" x2="255" y2="335" stroke="#998055" stroke-width="1.2" stroke-opacity="0.6" stroke-dasharray="3 3" />
 
@@ -182,6 +183,8 @@ export const VisionSection: React.FC = () => {
                   </g>
 
                   <g>
+                    <circle cx="200" cy="340" r="15" fill="#0C0D12" stroke="#8B5CF6" stroke-width="1.5" />
+                    <text x="200" y="343" fill="#F5F5F7" font-family="'Plus Jakarta Sans', sans-serif" font-size="6.5" font-weight="bold" text-anchor="middle">TRENDOOOX</text>
                     <circle cx="145" cy="335" r="15" fill="#0C0D12" stroke="#8B5CF6" stroke-width="1.5" />
                     <text x="145" y="338" fill="#F5F5F7" font-family="'Plus Jakarta Sans', sans-serif" font-size="6" font-weight="bold" text-anchor="middle">TRENDOOOX</text>
                   </g>

@@ -126,24 +126,24 @@ export const INITIAL_VENTURES: Venture[] = [
     id: "findo",
     slug: "findo",
     name: "Findo",
-    tagline: "FINDO • Electronics & Modern Tech Store (getfindo.com)",
+    tagline: "FINDO • Electronics & Modern Tech Store (getfindo.in)",
     category: "Division 04 • Electronics",
     status: "In Development",
-    shortDescription: "Our ongoing electronics venture offering quality electronic products and modern everyday tech essentials online at getfindo.com.",
-    fullDescription: "Findo is our ongoing electronics division dedicated to offering reliable electronic products and practical tech essentials online through getfindo.com.",
+    shortDescription: "Our ongoing electronics venture offering quality electronic products and modern everyday tech essentials online at getfindo.in.",
+    fullDescription: "Findo is our ongoing electronics division dedicated to offering reliable electronic products and practical tech essentials online through getfindo.in.",
     services: [
       "Electronics & Everyday Tech Products",
-      "Online Storefront at getfindo.com",
+      "Online Storefront at getfindo.in",
       "Quality-Checked Hardware & Accessories",
       "Dedicated Before & After Sale Support"
     ],
     logoUrl: "",
     previewImage: "",
-    websiteUrl: "https://getfindo.com",
+    websiteUrl: "https://getfindo.in",
     foundedYear: "2026",
     highlights: [
       "Ongoing Electronics Venture",
-      "Available Online at getfindo.com",
+      "Available Online at getfindo.in",
       "Quality & Reliability Standard"
     ],
     isFeatured: true
